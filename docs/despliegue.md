@@ -15,4 +15,5 @@ En GitHub → Settings → Branches: deja `master` como rama predeterminada.
 4. Sin repo: arrastra la carpeta `sitio-listo` a app.netlify.com/drop.
 
 ## 3. Figma
-Los wireframes están en `docs/figma/` (ver su README).
+Prototipo en Figma: https://www.figma.com/design/Wq3UYlkgRjXhyEIMkLxFZe (wireframes SVG en `docs/figma/`).
+Nombre sugerido del sitio en Netlify: `ficha360-apex`.
