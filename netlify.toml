@@ -1,0 +1,5 @@
+# Netlify (hosting gratis): conecta el repositorio y se configura solo.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"

@@ -1,0 +1,1885 @@
+{
+ "generado": "2026-11-14",
+ "datos": "sintéticos",
+ "parametros": {
+  "umbral_frio_dias": 180,
+  "min_compras_frecuente": 4,
+  "factor_ciclo": 1.0
+ },
+ "resumen": {
+  "clientes": 40,
+  "alertas": 21,
+  "por_segmento": {
+   "Frecuente": 15,
+   "Ocasional": 20,
+   "Frío": 5
+  },
+  "base_instalada": 10
+ },
+ "calidad": {
+  "ventas_totales": 171,
+  "duplicados": 2,
+  "ids_vacios": 1,
+  "ids_sin_cliente": 0,
+  "sin_trm": 0,
+  "ventas_limpias": 168
+ },
+ "clientes": [
+  {
+   "id": "C000",
+   "nombre": "Cliente 000",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-07-28",
+   "dias_sin_compra": 109,
+   "ciclo_dias": 105.0,
+   "dias_retraso": 4,
+   "alerta": true,
+   "n_compras": 2,
+   "compras_12m": 2,
+   "total_cop": 30348074,
+   "ticket_promedio_cop": 15174037,
+   "compras": [
+    {
+     "fecha": "2026-04-14",
+     "producto": "Almacenamiento",
+     "valor_cop": 16192905,
+     "trm": 3169.66,
+     "valor_usd": 5108.72
+    },
+    {
+     "fecha": "2026-07-28",
+     "producto": "Almacenamiento",
+     "valor_cop": 14155169,
+     "trm": 3259.36,
+     "valor_usd": 4342.93
+    }
+   ]
+  },
+  {
+   "id": "C001",
+   "nombre": "Cliente 001",
+   "segmento": "Frío",
+   "base_instalada": false,
+   "ultima_compra": "2026-04-26",
+   "dias_sin_compra": 202,
+   "ciclo_dias": 102.0,
+   "dias_retraso": 100,
+   "alerta": true,
+   "n_compras": 3,
+   "compras_12m": 2,
+   "total_cop": 18119462,
+   "ticket_promedio_cop": 6039820,
+   "compras": [
+    {
+     "fecha": "2025-10-04",
+     "producto": "Almacenamiento",
+     "valor_cop": 14250725,
+     "trm": 3176.37,
+     "valor_usd": 4486.48
+    },
+    {
+     "fecha": "2026-01-26",
+     "producto": "Equipo",
+     "valor_cop": 643564,
+     "trm": 3251.88,
+     "valor_usd": 197.91
+    },
+    {
+     "fecha": "2026-04-26",
+     "producto": "Licencia",
+     "valor_cop": 3225173,
+     "trm": 3165.18,
+     "valor_usd": 1018.95
+    }
+   ]
+  },
+  {
+   "id": "C002",
+   "nombre": "Cliente 002",
+   "segmento": "Frecuente",
+   "base_instalada": false,
+   "ultima_compra": "2026-08-01",
+   "dias_sin_compra": 105,
+   "ciclo_dias": 85.0,
+   "dias_retraso": 20,
+   "alerta": true,
+   "n_compras": 4,
+   "compras_12m": 4,
+   "total_cop": 43472175,
+   "ticket_promedio_cop": 10868043,
+   "compras": [
+    {
+     "fecha": "2025-11-27",
+     "producto": "Equipo",
+     "valor_cop": 11294798,
+     "trm": 3136.21,
+     "valor_usd": 3601.42
+    },
+    {
+     "fecha": "2026-02-25",
+     "producto": "Almacenamiento",
+     "valor_cop": 15417478,
+     "trm": 3274.65,
+     "valor_usd": 4708.13
+    },
+    {
+     "fecha": "2026-05-21",
+     "producto": "Equipo",
+     "valor_cop": 13533858,
+     "trm": 3118.86,
+     "valor_usd": 4339.36
+    },
+    {
+     "fecha": "2026-08-01",
+     "producto": "Equipo",
+     "valor_cop": 3226041,
+     "trm": 3246.43,
+     "valor_usd": 993.72
+    }
+   ]
+  },
+  {
+   "id": "C003",
+   "nombre": "Cliente 003",
+   "segmento": "Frecuente",
+   "base_instalada": false,
+   "ultima_compra": "2026-09-10",
+   "dias_sin_compra": 65,
+   "ciclo_dias": 89.0,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 5,
+   "compras_12m": 4,
+   "total_cop": 56987639,
+   "ticket_promedio_cop": 11397527,
+   "compras": [
+    {
+     "fecha": "2025-09-09",
+     "producto": "Soporte",
+     "valor_cop": 15786015,
+     "trm": 3187.27,
+     "valor_usd": 4952.83
+    },
+    {
+     "fecha": "2025-12-19",
+     "producto": "Almacenamiento",
+     "valor_cop": 13407372,
+     "trm": 3186.55,
+     "valor_usd": 4207.49
+    },
+    {
+     "fecha": "2026-03-19",
+     "producto": "Soporte",
+     "valor_cop": 1636903,
+     "trm": 3230.09,
+     "valor_usd": 506.77
+    },
+    {
+     "fecha": "2026-06-15",
+     "producto": "Soporte",
+     "valor_cop": 17141360,
+     "trm": 3146.2,
+     "valor_usd": 5448.27
+    },
+    {
+     "fecha": "2026-09-10",
+     "producto": "Licencia",
+     "valor_cop": 9015989,
+     "trm": 3293.76,
+     "valor_usd": 2737.29
+    }
+   ]
+  },
+  {
+   "id": "C004",
+   "nombre": "Cliente 004",
+   "segmento": "Frecuente",
+   "base_instalada": true,
+   "ultima_compra": "2026-09-22",
+   "dias_sin_compra": 53,
+   "ciclo_dias": 59.0,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 4,
+   "compras_12m": 4,
+   "total_cop": 36065026,
+   "ticket_promedio_cop": 9016256,
+   "compras": [
+    {
+     "fecha": "2026-04-08",
+     "producto": "Almacenamiento",
+     "valor_cop": 14078247,
+     "trm": 3151.16,
+     "valor_usd": 4467.64
+    },
+    {
+     "fecha": "2026-06-07",
+     "producto": "Licencia",
+     "valor_cop": 3644800,
+     "trm": 3123.03,
+     "valor_usd": 1167.07
+    },
+    {
+     "fecha": "2026-08-05",
+     "producto": "Licencia",
+     "valor_cop": 14586007,
+     "trm": 3263.5,
+     "valor_usd": 4469.44
+    },
+    {
+     "fecha": "2026-09-22",
+     "producto": "Almacenamiento",
+     "valor_cop": 3755972,
+     "trm": 3347.75,
+     "valor_usd": 1121.94
+    }
+   ]
+  },
+  {
+   "id": "C005",
+   "nombre": "Cliente 005",
+   "segmento": "Frecuente",
+   "base_instalada": false,
+   "ultima_compra": "2026-11-02",
+   "dias_sin_compra": 12,
+   "ciclo_dias": 33.0,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 4,
+   "compras_12m": 4,
+   "total_cop": 38901471,
+   "ticket_promedio_cop": 9725367,
+   "compras": [
+    {
+     "fecha": "2026-07-26",
+     "producto": "Almacenamiento",
+     "valor_cop": 5684464,
+     "trm": 3256.24,
+     "valor_usd": 1745.71
+    },
+    {
+     "fecha": "2026-09-01",
+     "producto": "Soporte",
+     "valor_cop": 18217323,
+     "trm": 3265.22,
+     "valor_usd": 5579.2
+    },
+    {
+     "fecha": "2026-09-30",
+     "producto": "Soporte",
+     "valor_cop": 2209173,
+     "trm": 3360.57,
+     "valor_usd": 657.38
+    },
+    {
+     "fecha": "2026-11-02",
+     "producto": "Licencia",
+     "valor_cop": 12790511,
+     "trm": 3343.41,
+     "valor_usd": 3825.59
+    }
+   ]
+  },
+  {
+   "id": "C006",
+   "nombre": "Cliente 006",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-08-28",
+   "dias_sin_compra": 78,
+   "ciclo_dias": 43.0,
+   "dias_retraso": 35,
+   "alerta": true,
+   "n_compras": 3,
+   "compras_12m": 3,
+   "total_cop": 31809382,
+   "ticket_promedio_cop": 10603127,
+   "compras": [
+    {
+     "fecha": "2026-06-03",
+     "producto": "Licencia",
+     "valor_cop": 4446086,
+     "trm": 3116.05,
+     "valor_usd": 1426.83
+    },
+    {
+     "fecha": "2026-07-18",
+     "producto": "Licencia",
+     "valor_cop": 18100747,
+     "trm": 3221.32,
+     "valor_usd": 5619.05
+    },
+    {
+     "fecha": "2026-08-28",
+     "producto": "Equipo",
+     "valor_cop": 9262549,
+     "trm": 3282.1,
+     "valor_usd": 2822.14
+    }
+   ]
+  },
+  {
+   "id": "C007",
+   "nombre": "Cliente 007",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-07-10",
+   "dias_sin_compra": 127,
+   "ciclo_dias": 105.0,
+   "dias_retraso": 22,
+   "alerta": true,
+   "n_compras": 5,
+   "compras_12m": 3,
+   "total_cop": 56760768,
+   "ticket_promedio_cop": 11352153,
+   "compras": [
+    {
+     "fecha": "2025-06-04",
+     "producto": "Licencia",
+     "valor_cop": 10132821,
+     "trm": 3134.01,
+     "valor_usd": 3233.18
+    },
+    {
+     "fecha": "2025-08-24",
+     "producto": "Equipo",
+     "valor_cop": 8608244,
+     "trm": 3175.28,
+     "valor_usd": 2711.02
+    },
+    {
+     "fecha": "2025-12-07",
+     "producto": "Equipo",
+     "valor_cop": 11889910,
+     "trm": 3172.44,
+     "valor_usd": 3747.88
+    },
+    {
+     "fecha": "2026-03-22",
+     "producto": "Soporte",
+     "valor_cop": 8925814,
+     "trm": 3204.4,
+     "valor_usd": 2785.49
+    },
+    {
+     "fecha": "2026-07-10",
+     "producto": "Licencia",
+     "valor_cop": 17203979,
+     "trm": 3222.58,
+     "valor_usd": 5338.57
+    }
+   ]
+  },
+  {
+   "id": "C008",
+   "nombre": "Cliente 008",
+   "segmento": "Frecuente",
+   "base_instalada": true,
+   "ultima_compra": "2026-10-18",
+   "dias_sin_compra": 27,
+   "ciclo_dias": 80.0,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 6,
+   "compras_12m": 5,
+   "total_cop": 66618381,
+   "ticket_promedio_cop": 11103063,
+   "compras": [
+    {
+     "fecha": "2025-09-10",
+     "producto": "Equipo",
+     "valor_cop": 18787616,
+     "trm": 3197.61,
+     "valor_usd": 5875.52
+    },
+    {
+     "fecha": "2025-12-04",
+     "producto": "Almacenamiento",
+     "valor_cop": 2113235,
+     "trm": 3182.87,
+     "valor_usd": 663.94
+    },
+    {
+     "fecha": "2026-03-09",
+     "producto": "Licencia",
+     "valor_cop": 9904917,
+     "trm": 3242.92,
+     "valor_usd": 3054.32
+    },
+    {
+     "fecha": "2026-05-17",
+     "producto": "Almacenamiento",
+     "valor_cop": 12022852,
+     "trm": 3141.43,
+     "valor_usd": 3827.19
+    },
+    {
+     "fecha": "2026-08-05",
+     "producto": "Soporte",
+     "valor_cop": 11830692,
+     "trm": 3263.5,
+     "valor_usd": 3625.15
+    },
+    {
+     "fecha": "2026-10-18",
+     "producto": "Licencia",
+     "valor_cop": 11959069,
+     "trm": 3315.15,
+     "valor_usd": 3607.4
+    }
+   ]
+  },
+  {
+   "id": "C009",
+   "nombre": "Cliente 009",
+   "segmento": "Frecuente",
+   "base_instalada": false,
+   "ultima_compra": "2026-08-25",
+   "dias_sin_compra": 81,
+   "ciclo_dias": 59.0,
+   "dias_retraso": 22,
+   "alerta": true,
+   "n_compras": 4,
+   "compras_12m": 4,
+   "total_cop": 45303208,
+   "ticket_promedio_cop": 11325802,
+   "compras": [
+    {
+     "fecha": "2026-02-23",
+     "producto": "Almacenamiento",
+     "valor_cop": 11303705,
+     "trm": 3277.54,
+     "valor_usd": 3448.84
+    },
+    {
+     "fecha": "2026-04-23",
+     "producto": "Soporte",
+     "valor_cop": 17975135,
+     "trm": 3157.7,
+     "valor_usd": 5692.48
+    },
+    {
+     "fecha": "2026-06-17",
+     "producto": "Soporte",
+     "valor_cop": 9058773,
+     "trm": 3146.71,
+     "valor_usd": 2878.81
+    },
+    {
+     "fecha": "2026-08-25",
+     "producto": "Almacenamiento",
+     "valor_cop": 6965595,
+     "trm": 3248.95,
+     "valor_usd": 2143.95
+    }
+   ]
+  },
+  {
+   "id": "C010",
+   "nombre": "Cliente 010",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-07-10",
+   "dias_sin_compra": 127,
+   "ciclo_dias": null,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 1,
+   "compras_12m": 1,
+   "total_cop": 13358741,
+   "ticket_promedio_cop": 13358741,
+   "compras": [
+    {
+     "fecha": "2026-07-10",
+     "producto": "Soporte",
+     "valor_cop": 13358741,
+     "trm": 3222.58,
+     "valor_usd": 4145.36
+    }
+   ]
+  },
+  {
+   "id": "C011",
+   "nombre": "Cliente 011",
+   "segmento": "Frío",
+   "base_instalada": false,
+   "ultima_compra": "2026-05-08",
+   "dias_sin_compra": 190,
+   "ciclo_dias": 103.5,
+   "dias_retraso": 86,
+   "alerta": true,
+   "n_compras": 3,
+   "compras_12m": 2,
+   "total_cop": 46362754,
+   "ticket_promedio_cop": 15454251,
+   "compras": [
+    {
+     "fecha": "2025-10-13",
+     "producto": "Licencia",
+     "valor_cop": 16680900,
+     "trm": 3164.74,
+     "valor_usd": 5270.86
+    },
+    {
+     "fecha": "2026-01-28",
+     "producto": "Licencia",
+     "valor_cop": 11319623,
+     "trm": 3256.55,
+     "valor_usd": 3475.96
+    },
+    {
+     "fecha": "2026-05-08",
+     "producto": "Licencia",
+     "valor_cop": 18362231,
+     "trm": 3198.14,
+     "valor_usd": 5741.53
+    }
+   ]
+  },
+  {
+   "id": "C012",
+   "nombre": "Cliente 012",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-08-26",
+   "dias_sin_compra": 80,
+   "ciclo_dias": 116.0,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 2,
+   "compras_12m": 2,
+   "total_cop": 24925748,
+   "ticket_promedio_cop": 12462874,
+   "compras": [
+    {
+     "fecha": "2026-05-02",
+     "producto": "Almacenamiento",
+     "valor_cop": 18752850,
+     "trm": 3192.27,
+     "valor_usd": 5874.46
+    },
+    {
+     "fecha": "2026-08-26",
+     "producto": "Almacenamiento",
+     "valor_cop": 6172898,
+     "trm": 3259.58,
+     "valor_usd": 1893.77
+    }
+   ]
+  },
+  {
+   "id": "C013",
+   "nombre": "Cliente 013",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-09-23",
+   "dias_sin_compra": 52,
+   "ciclo_dias": null,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 1,
+   "compras_12m": 1,
+   "total_cop": 19851323,
+   "ticket_promedio_cop": 19851323,
+   "compras": [
+    {
+     "fecha": "2026-09-23",
+     "producto": "Soporte",
+     "valor_cop": 19851323,
+     "trm": 3341.09,
+     "valor_usd": 5941.57
+    }
+   ]
+  },
+  {
+   "id": "C014",
+   "nombre": "Cliente 014",
+   "segmento": "Frecuente",
+   "base_instalada": false,
+   "ultima_compra": "2026-11-02",
+   "dias_sin_compra": 12,
+   "ciclo_dias": 57.0,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 6,
+   "compras_12m": 6,
+   "total_cop": 69337172,
+   "ticket_promedio_cop": 11556195,
+   "compras": [
+    {
+     "fecha": "2026-01-12",
+     "producto": "Almacenamiento",
+     "valor_cop": 16706697,
+     "trm": 3222.67,
+     "valor_usd": 5184.12
+    },
+    {
+     "fecha": "2026-03-06",
+     "producto": "Licencia",
+     "valor_cop": 5198926,
+     "trm": 3266.24,
+     "valor_usd": 1591.72
+    },
+    {
+     "fecha": "2026-05-02",
+     "producto": "Equipo",
+     "valor_cop": 15062397,
+     "trm": 3192.27,
+     "valor_usd": 4718.4
+    },
+    {
+     "fecha": "2026-06-23",
+     "producto": "Soporte",
+     "valor_cop": 7786326,
+     "trm": 3144.12,
+     "valor_usd": 2476.47
+    },
+    {
+     "fecha": "2026-08-31",
+     "producto": "Almacenamiento",
+     "valor_cop": 6660617,
+     "trm": 3279.7,
+     "valor_usd": 2030.86
+    },
+    {
+     "fecha": "2026-11-02",
+     "producto": "Almacenamiento",
+     "valor_cop": 17922209,
+     "trm": 3343.41,
+     "valor_usd": 5360.46
+    }
+   ]
+  },
+  {
+   "id": "C015",
+   "nombre": "Cliente 015",
+   "segmento": "Ocasional",
+   "base_instalada": true,
+   "ultima_compra": "2026-10-09",
+   "dias_sin_compra": 36,
+   "ciclo_dias": 96.5,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 3,
+   "compras_12m": 3,
+   "total_cop": 43477807,
+   "ticket_promedio_cop": 14492602,
+   "compras": [
+    {
+     "fecha": "2026-03-30",
+     "producto": "Soporte",
+     "valor_cop": 10264453,
+     "trm": 3160.87,
+     "valor_usd": 3247.35
+    },
+    {
+     "fecha": "2026-07-19",
+     "producto": "Soporte",
+     "valor_cop": 15659394,
+     "trm": 3236.47,
+     "valor_usd": 4838.42
+    },
+    {
+     "fecha": "2026-10-09",
+     "producto": "Equipo",
+     "valor_cop": 17553960,
+     "trm": 3355.75,
+     "valor_usd": 5231.01
+    }
+   ]
+  },
+  {
+   "id": "C016",
+   "nombre": "Cliente 016",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-11-11",
+   "dias_sin_compra": 3,
+   "ciclo_dias": 121.0,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 2,
+   "compras_12m": 2,
+   "total_cop": 13443967,
+   "ticket_promedio_cop": 6721983,
+   "compras": [
+    {
+     "fecha": "2026-07-13",
+     "producto": "Almacenamiento",
+     "valor_cop": 10373434,
+     "trm": 3238.59,
+     "valor_usd": 3203.07
+    },
+    {
+     "fecha": "2026-11-11",
+     "producto": "Licencia",
+     "valor_cop": 3070533,
+     "trm": 3350.19,
+     "valor_usd": 916.53
+    }
+   ]
+  },
+  {
+   "id": "C017",
+   "nombre": "Cliente 017",
+   "segmento": "Frecuente",
+   "base_instalada": true,
+   "ultima_compra": "2026-09-22",
+   "dias_sin_compra": 53,
+   "ciclo_dias": 30.5,
+   "dias_retraso": 22,
+   "alerta": true,
+   "n_compras": 5,
+   "compras_12m": 5,
+   "total_cop": 75181239,
+   "ticket_promedio_cop": 15036247,
+   "compras": [
+    {
+     "fecha": "2026-05-23",
+     "producto": "Equipo",
+     "valor_cop": 19134654,
+     "trm": 3125.92,
+     "valor_usd": 6121.29
+    },
+    {
+     "fecha": "2026-06-23",
+     "producto": "Licencia",
+     "valor_cop": 6368499,
+     "trm": 3144.12,
+     "valor_usd": 2025.53
+    },
+    {
+     "fecha": "2026-07-23",
+     "producto": "Soporte",
+     "valor_cop": 18587470,
+     "trm": 3247.05,
+     "valor_usd": 5724.42
+    },
+    {
+     "fecha": "2026-08-19",
+     "producto": "Licencia",
+     "valor_cop": 14910188,
+     "trm": 3232.39,
+     "valor_usd": 4612.74
+    },
+    {
+     "fecha": "2026-09-22",
+     "producto": "Soporte",
+     "valor_cop": 16180428,
+     "trm": 3347.75,
+     "valor_usd": 4833.22
+    }
+   ]
+  },
+  {
+   "id": "C018",
+   "nombre": "Cliente 018",
+   "segmento": "Frío",
+   "base_instalada": false,
+   "ultima_compra": "2026-05-17",
+   "dias_sin_compra": 181,
+   "ciclo_dias": 89.0,
+   "dias_retraso": 92,
+   "alerta": true,
+   "n_compras": 8,
+   "compras_12m": 3,
+   "total_cop": 87711834,
+   "ticket_promedio_cop": 10963979,
+   "compras": [
+    {
+     "fecha": "2024-09-23",
+     "producto": "Almacenamiento",
+     "valor_cop": 12317309,
+     "trm": 3404.25,
+     "valor_usd": 3618.22
+    },
+    {
+     "fecha": "2024-12-19",
+     "producto": "Soporte",
+     "valor_cop": 5036494,
+     "trm": 3178.62,
+     "valor_usd": 1584.49
+    },
+    {
+     "fecha": "2025-03-26",
+     "producto": "Soporte",
+     "valor_cop": 2628308,
+     "trm": 3162.11,
+     "valor_usd": 831.19
+    },
+    {
+     "fecha": "2025-06-03",
+     "producto": "Soporte",
+     "valor_cop": 15802887,
+     "trm": 3130.09,
+     "valor_usd": 5048.7
+    },
+    {
+     "fecha": "2025-09-07",
+     "producto": "Soporte",
+     "valor_cop": 18693953,
+     "trm": 3173.11,
+     "valor_usd": 5891.37
+    },
+    {
+     "fecha": "2025-12-05",
+     "producto": "Equipo",
+     "valor_cop": 19341522,
+     "trm": 3178.81,
+     "valor_usd": 6084.52
+    },
+    {
+     "fecha": "2026-02-16",
+     "producto": "Licencia",
+     "valor_cop": 2564999,
+     "trm": 3289.28,
+     "valor_usd": 779.81
+    },
+    {
+     "fecha": "2026-05-17",
+     "producto": "Soporte",
+     "valor_cop": 11326362,
+     "trm": 3141.43,
+     "valor_usd": 3605.48
+    }
+   ]
+  },
+  {
+   "id": "C019",
+   "nombre": "Cliente 019",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-07-11",
+   "dias_sin_compra": 126,
+   "ciclo_dias": 92.5,
+   "dias_retraso": 34,
+   "alerta": true,
+   "n_compras": 3,
+   "compras_12m": 3,
+   "total_cop": 30545527,
+   "ticket_promedio_cop": 10181842,
+   "compras": [
+    {
+     "fecha": "2026-01-07",
+     "producto": "Equipo",
+     "valor_cop": 5332871,
+     "trm": 3201.97,
+     "valor_usd": 1665.5
+    },
+    {
+     "fecha": "2026-04-10",
+     "producto": "Licencia",
+     "valor_cop": 17416067,
+     "trm": 3148.49,
+     "valor_usd": 5531.56
+    },
+    {
+     "fecha": "2026-07-11",
+     "producto": "Soporte",
+     "valor_cop": 7796589,
+     "trm": 3222.66,
+     "valor_usd": 2419.3
+    }
+   ]
+  },
+  {
+   "id": "C020",
+   "nombre": "Cliente 020",
+   "segmento": "Frío",
+   "base_instalada": false,
+   "ultima_compra": "2026-05-04",
+   "dias_sin_compra": 194,
+   "ciclo_dias": 102.5,
+   "dias_retraso": 92,
+   "alerta": true,
+   "n_compras": 7,
+   "compras_12m": 2,
+   "total_cop": 22799315,
+   "ticket_promedio_cop": 3257045,
+   "compras": [
+    {
+     "fecha": "2024-07-28",
+     "producto": "Licencia",
+     "valor_cop": 1540948,
+     "trm": 3441.18,
+     "valor_usd": 447.8
+    },
+    {
+     "fecha": "2024-11-08",
+     "producto": "Equipo",
+     "valor_cop": 1580210,
+     "trm": 3341.88,
+     "valor_usd": 472.85
+    },
+    {
+     "fecha": "2025-02-16",
+     "producto": "Almacenamiento",
+     "valor_cop": 3495461,
+     "trm": 3151.92,
+     "valor_usd": 1108.99
+    },
+    {
+     "fecha": "2025-06-04",
+     "producto": "Almacenamiento",
+     "valor_cop": 3727869,
+     "trm": 3134.01,
+     "valor_usd": 1189.49
+    },
+    {
+     "fecha": "2025-09-14",
+     "producto": "Equipo",
+     "valor_cop": 6551526,
+     "trm": 3205.1,
+     "valor_usd": 2044.09
+    },
+    {
+     "fecha": "2026-01-26",
+     "producto": "Soporte",
+     "valor_cop": 3350378,
+     "trm": 3251.88,
+     "valor_usd": 1030.29
+    },
+    {
+     "fecha": "2026-05-04",
+     "producto": "Almacenamiento",
+     "valor_cop": 2552923,
+     "trm": 3194.76,
+     "valor_usd": 799.1
+    }
+   ]
+  },
+  {
+   "id": "C021",
+   "nombre": "Cliente 021",
+   "segmento": "Frecuente",
+   "base_instalada": false,
+   "ultima_compra": "2026-07-31",
+   "dias_sin_compra": 106,
+   "ciclo_dias": 67.5,
+   "dias_retraso": 38,
+   "alerta": true,
+   "n_compras": 7,
+   "compras_12m": 4,
+   "total_cop": 44932462,
+   "ticket_promedio_cop": 6418923,
+   "compras": [
+    {
+     "fecha": "2025-06-19",
+     "producto": "Equipo",
+     "valor_cop": 1513256,
+     "trm": 3166.77,
+     "valor_usd": 477.85
+    },
+    {
+     "fecha": "2025-09-07",
+     "producto": "Almacenamiento",
+     "valor_cop": 2482602,
+     "trm": 3173.11,
+     "valor_usd": 782.39
+    },
+    {
+     "fecha": "2025-11-13",
+     "producto": "Licencia",
+     "valor_cop": 1460455,
+     "trm": 3091.25,
+     "valor_usd": 472.45
+    },
+    {
+     "fecha": "2026-01-20",
+     "producto": "Licencia",
+     "valor_cop": 11639037,
+     "trm": 3243.35,
+     "valor_usd": 3588.58
+    },
+    {
+     "fecha": "2026-03-24",
+     "producto": "Almacenamiento",
+     "valor_cop": 4039219,
+     "trm": 3203.89,
+     "valor_usd": 1260.72
+    },
+    {
+     "fecha": "2026-05-21",
+     "producto": "Equipo",
+     "valor_cop": 17097067,
+     "trm": 3118.86,
+     "valor_usd": 5481.83
+    },
+    {
+     "fecha": "2026-07-31",
+     "producto": "Soporte",
+     "valor_cop": 6700826,
+     "trm": 3259.41,
+     "valor_usd": 2055.84
+    }
+   ]
+  },
+  {
+   "id": "C022",
+   "nombre": "Cliente 022",
+   "segmento": "Frecuente",
+   "base_instalada": false,
+   "ultima_compra": "2026-10-26",
+   "dias_sin_compra": 19,
+   "ciclo_dias": 88.0,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 7,
+   "compras_12m": 4,
+   "total_cop": 85058553,
+   "ticket_promedio_cop": 12151221,
+   "compras": [
+    {
+     "fecha": "2025-05-14",
+     "producto": "Equipo",
+     "valor_cop": 9818607,
+     "trm": 3128.07,
+     "valor_usd": 3138.87
+    },
+    {
+     "fecha": "2025-07-28",
+     "producto": "Equipo",
+     "valor_cop": 5696035,
+     "trm": 3219.83,
+     "valor_usd": 1769.05
+    },
+    {
+     "fecha": "2025-10-19",
+     "producto": "Equipo",
+     "valor_cop": 9524588,
+     "trm": 3146.04,
+     "valor_usd": 3027.48
+    },
+    {
+     "fecha": "2026-01-27",
+     "producto": "Almacenamiento",
+     "valor_cop": 10527346,
+     "trm": 3256.85,
+     "valor_usd": 3232.37
+    },
+    {
+     "fecha": "2026-04-12",
+     "producto": "Almacenamiento",
+     "valor_cop": 15690429,
+     "trm": 3174.41,
+     "valor_usd": 4942.79
+    },
+    {
+     "fecha": "2026-07-14",
+     "producto": "Soporte",
+     "valor_cop": 15699812,
+     "trm": 3224.9,
+     "valor_usd": 4868.31
+    },
+    {
+     "fecha": "2026-10-26",
+     "producto": "Almacenamiento",
+     "valor_cop": 18101736,
+     "trm": 3332.67,
+     "valor_usd": 5431.6
+    }
+   ]
+  },
+  {
+   "id": "C023",
+   "nombre": "Cliente 023",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-10-05",
+   "dias_sin_compra": 40,
+   "ciclo_dias": 73.5,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 3,
+   "compras_12m": 3,
+   "total_cop": 40519378,
+   "ticket_promedio_cop": 13506459,
+   "compras": [
+    {
+     "fecha": "2026-05-11",
+     "producto": "Soporte",
+     "valor_cop": 19002730,
+     "trm": 3188.95,
+     "valor_usd": 5958.93
+    },
+    {
+     "fecha": "2026-07-23",
+     "producto": "Soporte",
+     "valor_cop": 13871995,
+     "trm": 3247.05,
+     "valor_usd": 4272.18
+    },
+    {
+     "fecha": "2026-10-05",
+     "producto": "Soporte",
+     "valor_cop": 7644653,
+     "trm": 3359.8,
+     "valor_usd": 2275.33
+    }
+   ]
+  },
+  {
+   "id": "C024",
+   "nombre": "Cliente 024",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-07-26",
+   "dias_sin_compra": 111,
+   "ciclo_dias": 109.5,
+   "dias_retraso": 2,
+   "alerta": true,
+   "n_compras": 7,
+   "compras_12m": 3,
+   "total_cop": 66201410,
+   "ticket_promedio_cop": 9457344,
+   "compras": [
+    {
+     "fecha": "2024-10-27",
+     "producto": "Equipo",
+     "valor_cop": 2147618,
+     "trm": 3363.68,
+     "valor_usd": 638.47
+    },
+    {
+     "fecha": "2025-02-18",
+     "producto": "Almacenamiento",
+     "valor_cop": 2354367,
+     "trm": 3152.54,
+     "valor_usd": 746.82
+    },
+    {
+     "fecha": "2025-05-18",
+     "producto": "Equipo",
+     "valor_cop": 17284022,
+     "trm": 3135.63,
+     "valor_usd": 5512.14
+    },
+    {
+     "fecha": "2025-09-08",
+     "producto": "Licencia",
+     "valor_cop": 4446890,
+     "trm": 3179.44,
+     "valor_usd": 1398.64
+    },
+    {
+     "fecha": "2025-12-13",
+     "producto": "Equipo",
+     "valor_cop": 12841894,
+     "trm": 3154.23,
+     "valor_usd": 4071.32
+    },
+    {
+     "fecha": "2026-03-29",
+     "producto": "Soporte",
+     "valor_cop": 16185641,
+     "trm": 3172.4,
+     "valor_usd": 5102.02
+    },
+    {
+     "fecha": "2026-07-26",
+     "producto": "Soporte",
+     "valor_cop": 10940978,
+     "trm": 3256.24,
+     "valor_usd": 3360.0
+    }
+   ]
+  },
+  {
+   "id": "C025",
+   "nombre": "Cliente 025",
+   "segmento": "Frecuente",
+   "base_instalada": true,
+   "ultima_compra": "2026-10-18",
+   "dias_sin_compra": 27,
+   "ciclo_dias": 95.0,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 8,
+   "compras_12m": 4,
+   "total_cop": 107030422,
+   "ticket_promedio_cop": 13378802,
+   "compras": [
+    {
+     "fecha": "2024-12-24",
+     "producto": "Licencia",
+     "valor_cop": 18659107,
+     "trm": 3175.86,
+     "valor_usd": 5875.29
+    },
+    {
+     "fecha": "2025-03-25",
+     "producto": "Soporte",
+     "valor_cop": 16085272,
+     "trm": 3173.14,
+     "valor_usd": 5069.2
+    },
+    {
+     "fecha": "2025-07-04",
+     "producto": "Soporte",
+     "valor_cop": 10691320,
+     "trm": 3213.62,
+     "valor_usd": 3326.88
+    },
+    {
+     "fecha": "2025-10-06",
+     "producto": "Licencia",
+     "valor_cop": 11516537,
+     "trm": 3168.43,
+     "valor_usd": 3634.78
+    },
+    {
+     "fecha": "2025-12-24",
+     "producto": "Licencia",
+     "valor_cop": 12515231,
+     "trm": 3194.84,
+     "valor_usd": 3917.33
+    },
+    {
+     "fecha": "2026-03-29",
+     "producto": "Almacenamiento",
+     "valor_cop": 5440975,
+     "trm": 3172.4,
+     "valor_usd": 1715.1
+    },
+    {
+     "fecha": "2026-07-15",
+     "producto": "Soporte",
+     "valor_cop": 16004739,
+     "trm": 3223.18,
+     "valor_usd": 4965.51
+    },
+    {
+     "fecha": "2026-10-18",
+     "producto": "Almacenamiento",
+     "valor_cop": 16117241,
+     "trm": 3315.15,
+     "valor_usd": 4861.69
+    }
+   ]
+  },
+  {
+   "id": "C026",
+   "nombre": "Cliente 026",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-07-02",
+   "dias_sin_compra": 135,
+   "ciclo_dias": null,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 1,
+   "compras_12m": 1,
+   "total_cop": 13328334,
+   "ticket_promedio_cop": 13328334,
+   "compras": [
+    {
+     "fecha": "2026-07-02",
+     "producto": "Equipo",
+     "valor_cop": 13328334,
+     "trm": 3204.48,
+     "valor_usd": 4159.28
+    }
+   ]
+  },
+  {
+   "id": "C027",
+   "nombre": "Cliente 027",
+   "segmento": "Frecuente",
+   "base_instalada": true,
+   "ultima_compra": "2026-09-19",
+   "dias_sin_compra": 56,
+   "ciclo_dias": 31.0,
+   "dias_retraso": 25,
+   "alerta": true,
+   "n_compras": 7,
+   "compras_12m": 7,
+   "total_cop": 61494478,
+   "ticket_promedio_cop": 8784925,
+   "compras": [
+    {
+     "fecha": "2026-03-28",
+     "producto": "Soporte",
+     "valor_cop": 9847707,
+     "trm": 3186.02,
+     "valor_usd": 3090.91
+    },
+    {
+     "fecha": "2026-04-29",
+     "producto": "Soporte",
+     "valor_cop": 11283365,
+     "trm": 3167.9,
+     "valor_usd": 3561.78
+    },
+    {
+     "fecha": "2026-05-29",
+     "producto": "Equipo",
+     "valor_cop": 7974737,
+     "trm": 3131.48,
+     "valor_usd": 2546.64
+    },
+    {
+     "fecha": "2026-06-30",
+     "producto": "Soporte",
+     "valor_cop": 3381776,
+     "trm": 3189.44,
+     "valor_usd": 1060.3
+    },
+    {
+     "fecha": "2026-07-24",
+     "producto": "Almacenamiento",
+     "valor_cop": 6631580,
+     "trm": 3242.72,
+     "valor_usd": 2045.07
+    },
+    {
+     "fecha": "2026-08-18",
+     "producto": "Equipo",
+     "valor_cop": 15369377,
+     "trm": 3235.43,
+     "valor_usd": 4750.34
+    },
+    {
+     "fecha": "2026-09-19",
+     "producto": "Licencia",
+     "valor_cop": 7005936,
+     "trm": 3329.0,
+     "valor_usd": 2104.52
+    }
+   ]
+  },
+  {
+   "id": "C028",
+   "nombre": "Cliente 028",
+   "segmento": "Ocasional",
+   "base_instalada": true,
+   "ultima_compra": "2026-06-27",
+   "dias_sin_compra": 140,
+   "ciclo_dias": 96.0,
+   "dias_retraso": 44,
+   "alerta": true,
+   "n_compras": 8,
+   "compras_12m": 3,
+   "total_cop": 99906672,
+   "ticket_promedio_cop": 12488334,
+   "compras": [
+    {
+     "fecha": "2024-09-10",
+     "producto": "Almacenamiento",
+     "valor_cop": 19942176,
+     "trm": 3399.86,
+     "valor_usd": 5865.59
+    },
+    {
+     "fecha": "2024-12-01",
+     "producto": "Equipo",
+     "valor_cop": 15735234,
+     "trm": 3278.97,
+     "valor_usd": 4798.83
+    },
+    {
+     "fecha": "2025-03-01",
+     "producto": "Almacenamiento",
+     "valor_cop": 9125125,
+     "trm": 3183.79,
+     "valor_usd": 2866.12
+    },
+    {
+     "fecha": "2025-06-05",
+     "producto": "Equipo",
+     "valor_cop": 6259501,
+     "trm": 3131.93,
+     "valor_usd": 1998.61
+    },
+    {
+     "fecha": "2025-09-09",
+     "producto": "Licencia",
+     "valor_cop": 739902,
+     "trm": 3187.27,
+     "valor_usd": 232.14
+    },
+    {
+     "fecha": "2025-12-23",
+     "producto": "Licencia",
+     "valor_cop": 11971031,
+     "trm": 3191.6,
+     "valor_usd": 3750.79
+    },
+    {
+     "fecha": "2026-04-05",
+     "producto": "Equipo",
+     "valor_cop": 17085407,
+     "trm": 3155.9,
+     "valor_usd": 5413.8
+    },
+    {
+     "fecha": "2026-06-27",
+     "producto": "Licencia",
+     "valor_cop": 19048296,
+     "trm": 3168.46,
+     "valor_usd": 6011.85
+    }
+   ]
+  },
+  {
+   "id": "C029",
+   "nombre": "Cliente 029",
+   "segmento": "Frecuente",
+   "base_instalada": false,
+   "ultima_compra": "2026-09-21",
+   "dias_sin_compra": 54,
+   "ciclo_dias": 85.0,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 7,
+   "compras_12m": 4,
+   "total_cop": 44111181,
+   "ticket_promedio_cop": 6301597,
+   "compras": [
+    {
+     "fecha": "2025-04-21",
+     "producto": "Equipo",
+     "valor_cop": 1507329,
+     "trm": 3170.3,
+     "valor_usd": 475.45
+    },
+    {
+     "fecha": "2025-06-30",
+     "producto": "Soporte",
+     "valor_cop": 1205173,
+     "trm": 3197.25,
+     "valor_usd": 376.94
+    },
+    {
+     "fecha": "2025-10-10",
+     "producto": "Licencia",
+     "valor_cop": 4364982,
+     "trm": 3158.22,
+     "valor_usd": 1382.1
+    },
+    {
+     "fecha": "2026-01-15",
+     "producto": "Licencia",
+     "valor_cop": 3288927,
+     "trm": 3244.49,
+     "valor_usd": 1013.7
+    },
+    {
+     "fecha": "2026-03-27",
+     "producto": "Equipo",
+     "valor_cop": 17992151,
+     "trm": 3173.42,
+     "valor_usd": 5669.64
+    },
+    {
+     "fecha": "2026-06-08",
+     "producto": "Licencia",
+     "valor_cop": 13177438,
+     "trm": 3122.75,
+     "valor_usd": 4219.82
+    },
+    {
+     "fecha": "2026-09-21",
+     "producto": "Almacenamiento",
+     "valor_cop": 2575181,
+     "trm": 3342.76,
+     "valor_usd": 770.38
+    }
+   ]
+  },
+  {
+   "id": "C030",
+   "nombre": "Cliente 030",
+   "segmento": "Frío",
+   "base_instalada": false,
+   "ultima_compra": "2026-04-21",
+   "dias_sin_compra": 207,
+   "ciclo_dias": 103.0,
+   "dias_retraso": 104,
+   "alerta": true,
+   "n_compras": 8,
+   "compras_12m": 2,
+   "total_cop": 110807252,
+   "ticket_promedio_cop": 13850906,
+   "compras": [
+    {
+     "fecha": "2024-02-18",
+     "producto": "Licencia",
+     "valor_cop": 14343142,
+     "trm": 3615.36,
+     "valor_usd": 3967.28
+    },
+    {
+     "fecha": "2024-05-31",
+     "producto": "Equipo",
+     "valor_cop": 14825111,
+     "trm": 3487.94,
+     "valor_usd": 4250.39
+    },
+    {
+     "fecha": "2024-09-09",
+     "producto": "Equipo",
+     "valor_cop": 17097056,
+     "trm": 3408.8,
+     "valor_usd": 5015.56
+    },
+    {
+     "fecha": "2025-01-16",
+     "producto": "Licencia",
+     "valor_cop": 10338354,
+     "trm": 3154.59,
+     "valor_usd": 3277.24
+    },
+    {
+     "fecha": "2025-04-26",
+     "producto": "Soporte",
+     "valor_cop": 4434751,
+     "trm": 3131.29,
+     "valor_usd": 1416.27
+    },
+    {
+     "fecha": "2025-09-06",
+     "producto": "Almacenamiento",
+     "valor_cop": 14113355,
+     "trm": 3176.59,
+     "valor_usd": 4442.93
+    },
+    {
+     "fecha": "2026-01-14",
+     "producto": "Equipo",
+     "valor_cop": 18592011,
+     "trm": 3237.74,
+     "valor_usd": 5742.28
+    },
+    {
+     "fecha": "2026-04-21",
+     "producto": "Licencia",
+     "valor_cop": 17063472,
+     "trm": 3163.35,
+     "valor_usd": 5394.11
+    }
+   ]
+  },
+  {
+   "id": "C031",
+   "nombre": "Cliente 031",
+   "segmento": "Frecuente",
+   "base_instalada": false,
+   "ultima_compra": "2026-08-29",
+   "dias_sin_compra": 77,
+   "ciclo_dias": 43.5,
+   "dias_retraso": 34,
+   "alerta": true,
+   "n_compras": 5,
+   "compras_12m": 5,
+   "total_cop": 65067919,
+   "ticket_promedio_cop": 13013583,
+   "compras": [
+    {
+     "fecha": "2026-03-07",
+     "producto": "Equipo",
+     "valor_cop": 12909963,
+     "trm": 3250.55,
+     "valor_usd": 3971.62
+    },
+    {
+     "fecha": "2026-04-22",
+     "producto": "Licencia",
+     "valor_cop": 19610530,
+     "trm": 3155.49,
+     "valor_usd": 6214.73
+    },
+    {
+     "fecha": "2026-06-02",
+     "producto": "Soporte",
+     "valor_cop": 2288560,
+     "trm": 3109.96,
+     "valor_usd": 735.88
+    },
+    {
+     "fecha": "2026-07-22",
+     "producto": "Licencia",
+     "valor_cop": 17740841,
+     "trm": 3238.4,
+     "valor_usd": 5478.27
+    },
+    {
+     "fecha": "2026-08-29",
+     "producto": "Equipo",
+     "valor_cop": 12518025,
+     "trm": 3274.57,
+     "valor_usd": 3822.8
+    }
+   ]
+  },
+  {
+   "id": "C032",
+   "nombre": "Cliente 032",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-08-10",
+   "dias_sin_compra": 96,
+   "ciclo_dias": 101.0,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 2,
+   "compras_12m": 2,
+   "total_cop": 20521812,
+   "ticket_promedio_cop": 10260906,
+   "compras": [
+    {
+     "fecha": "2026-05-01",
+     "producto": "Almacenamiento",
+     "valor_cop": 14145631,
+     "trm": 3195.28,
+     "valor_usd": 4427.04
+    },
+    {
+     "fecha": "2026-08-10",
+     "producto": "Licencia",
+     "valor_cop": 6376181,
+     "trm": 3260.48,
+     "valor_usd": 1955.6
+    }
+   ]
+  },
+  {
+   "id": "C033",
+   "nombre": "Cliente 033",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-07-06",
+   "dias_sin_compra": 131,
+   "ciclo_dias": 61.0,
+   "dias_retraso": 70,
+   "alerta": true,
+   "n_compras": 2,
+   "compras_12m": 2,
+   "total_cop": 13237620,
+   "ticket_promedio_cop": 6618810,
+   "compras": [
+    {
+     "fecha": "2026-05-06",
+     "producto": "Almacenamiento",
+     "valor_cop": 2824742,
+     "trm": 3197.03,
+     "valor_usd": 883.55
+    },
+    {
+     "fecha": "2026-07-06",
+     "producto": "Licencia",
+     "valor_cop": 10412878,
+     "trm": 3218.11,
+     "valor_usd": 3235.71
+    }
+   ]
+  },
+  {
+   "id": "C034",
+   "nombre": "Cliente 034",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-06-28",
+   "dias_sin_compra": 139,
+   "ciclo_dias": 66.5,
+   "dias_retraso": 72,
+   "alerta": true,
+   "n_compras": 3,
+   "compras_12m": 3,
+   "total_cop": 26463137,
+   "ticket_promedio_cop": 8821045,
+   "compras": [
+    {
+     "fecha": "2026-02-15",
+     "producto": "Licencia",
+     "valor_cop": 4743756,
+     "trm": 3291.18,
+     "valor_usd": 1441.35
+    },
+    {
+     "fecha": "2026-04-20",
+     "producto": "Soporte",
+     "valor_cop": 12875268,
+     "trm": 3171.01,
+     "valor_usd": 4060.31
+    },
+    {
+     "fecha": "2026-06-28",
+     "producto": "Licencia",
+     "valor_cop": 8844113,
+     "trm": 3172.34,
+     "valor_usd": 2787.88
+    }
+   ]
+  },
+  {
+   "id": "C035",
+   "nombre": "Cliente 035",
+   "segmento": "Ocasional",
+   "base_instalada": true,
+   "ultima_compra": "2026-08-27",
+   "dias_sin_compra": 79,
+   "ciclo_dias": 60.0,
+   "dias_retraso": 19,
+   "alerta": true,
+   "n_compras": 3,
+   "compras_12m": 3,
+   "total_cop": 27746905,
+   "ticket_promedio_cop": 9248968,
+   "compras": [
+    {
+     "fecha": "2026-04-29",
+     "producto": "Soporte",
+     "valor_cop": 14189043,
+     "trm": 3167.9,
+     "valor_usd": 4479.01
+    },
+    {
+     "fecha": "2026-06-29",
+     "producto": "Licencia",
+     "valor_cop": 4899061,
+     "trm": 3182.08,
+     "valor_usd": 1539.58
+    },
+    {
+     "fecha": "2026-08-27",
+     "producto": "Almacenamiento",
+     "valor_cop": 8658801,
+     "trm": 3273.04,
+     "valor_usd": 2645.49
+    }
+   ]
+  },
+  {
+   "id": "C036",
+   "nombre": "Cliente 036",
+   "segmento": "Frecuente",
+   "base_instalada": true,
+   "ultima_compra": "2026-08-08",
+   "dias_sin_compra": 98,
+   "ciclo_dias": 83.0,
+   "dias_retraso": 15,
+   "alerta": true,
+   "n_compras": 6,
+   "compras_12m": 4,
+   "total_cop": 70328007,
+   "ticket_promedio_cop": 11721334,
+   "compras": [
+    {
+     "fecha": "2025-06-22",
+     "producto": "Equipo",
+     "valor_cop": 6631788,
+     "trm": 3183.23,
+     "valor_usd": 2083.35
+    },
+    {
+     "fecha": "2025-09-15",
+     "producto": "Almacenamiento",
+     "valor_cop": 10645365,
+     "trm": 3204.32,
+     "valor_usd": 3322.19
+    },
+    {
+     "fecha": "2025-12-12",
+     "producto": "Soporte",
+     "valor_cop": 17784856,
+     "trm": 3138.75,
+     "valor_usd": 5666.22
+    },
+    {
+     "fecha": "2026-03-05",
+     "producto": "Equipo",
+     "valor_cop": 10498415,
+     "trm": 3266.6,
+     "valor_usd": 3213.87
+    },
+    {
+     "fecha": "2026-05-23",
+     "producto": "Soporte",
+     "valor_cop": 8912655,
+     "trm": 3125.92,
+     "valor_usd": 2851.21
+    },
+    {
+     "fecha": "2026-08-08",
+     "producto": "Equipo",
+     "valor_cop": 15854928,
+     "trm": 3266.87,
+     "valor_usd": 4853.25
+    }
+   ]
+  },
+  {
+   "id": "C037",
+   "nombre": "Cliente 037",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-09-13",
+   "dias_sin_compra": 62,
+   "ciclo_dias": null,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 1,
+   "compras_12m": 1,
+   "total_cop": 1905153,
+   "ticket_promedio_cop": 1905153,
+   "compras": [
+    {
+     "fecha": "2026-09-13",
+     "producto": "Licencia",
+     "valor_cop": 1905153,
+     "trm": 3306.94,
+     "valor_usd": 576.11
+    }
+   ]
+  },
+  {
+   "id": "C038",
+   "nombre": "Cliente 038",
+   "segmento": "Ocasional",
+   "base_instalada": true,
+   "ultima_compra": "2026-11-02",
+   "dias_sin_compra": 12,
+   "ciclo_dias": null,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 1,
+   "compras_12m": 1,
+   "total_cop": 7015536,
+   "ticket_promedio_cop": 7015536,
+   "compras": [
+    {
+     "fecha": "2026-11-02",
+     "producto": "Soporte",
+     "valor_cop": 7015536,
+     "trm": 3343.41,
+     "valor_usd": 2098.32
+    }
+   ]
+  },
+  {
+   "id": "C039",
+   "nombre": "Cliente 039",
+   "segmento": "Ocasional",
+   "base_instalada": false,
+   "ultima_compra": "2026-09-11",
+   "dias_sin_compra": 64,
+   "ciclo_dias": null,
+   "dias_retraso": 0,
+   "alerta": false,
+   "n_compras": 1,
+   "compras_12m": 1,
+   "total_cop": 786315,
+   "ticket_promedio_cop": 786315,
+   "compras": [
+    {
+     "fecha": "2026-09-11",
+     "producto": "Equipo",
+     "valor_cop": 786315,
+     "trm": 3303.89,
+     "valor_usd": 238.0
+    }
+   ]
+  }
+ ]
+}

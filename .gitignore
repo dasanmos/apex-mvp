@@ -1,0 +1,24 @@
+# Datos reales o confidenciales: NUNCA subir al repositorio
+data/real/
+data/*.csv
+data/*.xlsx
+data/*.xls
+frontend/public/fichas_real*.json
+*.real.json
+.env
+.env.*
+
+# Base de datos generada (se recrea con scripts/generar_fichas.py)
+data/*.db
+
+# Node
+node_modules/
+frontend/dist/
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# Sistema
+.DS_Store

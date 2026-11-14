@@ -1,0 +1,165 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Chat de IA para Ficha 360 (Lambda + API HTTP + OpenRouter). La clave se lee desde SSM, no va en esta plantilla.
+
+Parameters:
+  Modelo:
+    Type: String
+    Default: openai/gpt-4o-mini
+    Description: Modelo de OpenRouter (ver openrouter.ai/models)
+  NombreParametro:
+    Type: String
+    Default: /ficha360/openrouter_key
+    Description: Parametro SecureString de SSM que guarda la clave de OpenRouter
+  Origenes:
+    Type: CommaDelimitedList
+    Default: "*"
+    Description: Origenes CORS permitidos, por ejemplo https://mi-sitio.netlify.app (separados por coma)
+
+Resources:
+  Rol:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: LeerClaveOpenRouter
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter${NombreParametro}
+
+  Funcion:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: ficha360-chat
+      Runtime: python3.12
+      Handler: index.lambda_handler
+      Timeout: 30
+      MemorySize: 256
+      Role: !GetAtt Rol.Arn
+      Environment:
+        Variables:
+          MODELO: !Ref Modelo
+          PARAMETRO: !Ref NombreParametro
+      Code:
+        ZipFile: |
+          import json
+          import os
+          import urllib.request
+
+          import boto3
+
+          MODELO = os.environ.get("MODELO", "openai/gpt-4o-mini")
+          PARAMETRO = os.environ.get("PARAMETRO", "/ficha360/openrouter_key")
+          SISTEMA = (
+              "Eres el asistente de Operaciones de Green Services. Responde en español, en pocas frases, "
+              "usando solo los datos del cliente que recibes. Si algo no está en los datos, dilo."
+          )
+          _clave = None
+
+
+          def _obtener_clave():
+              global _clave
+              if _clave is None:
+                  ssm = boto3.client("ssm")
+                  _clave = ssm.get_parameter(Name=PARAMETRO, WithDecryption=True)["Parameter"]["Value"]
+              return _clave
+
+
+          def _responder(codigo, texto):
+              return {
+                  "statusCode": codigo,
+                  "headers": {"Content-Type": "application/json"},
+                  "body": json.dumps({"respuesta": texto}, ensure_ascii=False),
+              }
+
+
+          def lambda_handler(event, context):
+              try:
+                  cuerpo = json.loads(event.get("body") or "{}")
+              except ValueError:
+                  return _responder(400, "Solicitud inválida.")
+              pregunta = str(cuerpo.get("pregunta", "")).strip()[:500]
+              if not pregunta:
+                  return _responder(400, "Escribe una pregunta.")
+              contexto = json.dumps(cuerpo.get("contexto", {}), ensure_ascii=False)[:6000]
+
+              carga = {
+                  "model": MODELO,
+                  "max_tokens": 400,
+                  "messages": [
+                      {"role": "system", "content": SISTEMA},
+                      {"role": "user", "content": "Datos del cliente:\n" + contexto + "\n\nPregunta: " + pregunta},
+                  ],
+              }
+              peticion = urllib.request.Request(
+                  "https://openrouter.ai/api/v1/chat/completions",
+                  data=json.dumps(carga).encode(),
+                  headers={"Authorization": "Bearer " + _obtener_clave(), "Content-Type": "application/json"},
+              )
+              try:
+                  with urllib.request.urlopen(peticion, timeout=25) as r:
+                      texto = json.load(r)["choices"][0]["message"]["content"]
+                  return _responder(200, texto)
+              except Exception:
+                  return _responder(502, "No pude consultar el asistente. Intenta de nuevo.")
+
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: ficha360-chat
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins: !Ref Origenes
+        AllowMethods:
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - content-type
+
+  Integracion:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt Funcion.Arn
+      PayloadFormatVersion: "2.0"
+
+  Ruta:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: POST /chat
+      Target: !Sub integrations/${Integracion}
+
+  Etapa:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref Api
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 5
+        ThrottlingRateLimit: 2
+
+  PermisoApi:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref Funcion
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*/*/chat
+
+Outputs:
+  UrlChat:
+    Description: Pega esta URL en config.json (campo chatUrl)
+    Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com/chat

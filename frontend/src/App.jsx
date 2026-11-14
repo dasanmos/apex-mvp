@@ -1,0 +1,103 @@
+import { useEffect, useState } from "react";
+import Resumen from "./components/Resumen.jsx";
+import Fichas from "./components/Fichas.jsx";
+import Alertas from "./components/Alertas.jsx";
+import Calidad from "./components/Calidad.jsx";
+import { fecha, validarDatos } from "./utils.js";
+
+const VISTAS = [
+  ["resumen", "Resumen"],
+  ["fichas", "Fichas"],
+  ["alertas", "Alertas"],
+  ["calidad", "Calidad de datos"],
+];
+
+export default function App() {
+  const [datos, setDatos] = useState(null);
+  const [error, setError] = useState("");
+  const [vista, setVista] = useState("resumen");
+  const [seleccion, setSeleccion] = useState(null);
+  const [config, setConfig] = useState({ chatUrl: "" });
+
+  // Al abrir, carga el archivo de ejemplo (datos sintéticos) que viene en /public.
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}fichas_ejemplo.json`)
+      .then((r) => {
+        if (!r.ok) throw new Error("No se encontró fichas_ejemplo.json. Ejecuta scripts/generar_fichas.py o carga un archivo.");
+        return r.json();
+      })
+      .then((d) => setDatos(validarDatos(d)))
+      .catch((e) => setError(e.message));
+  }, []);
+
+  // config.json se puede editar en el sitio publicado, sin recompilar (ahí va la URL del chat de AWS).
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}config.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((c) => setConfig({ chatUrl: c.chatUrl || "" }))
+      .catch(() => {});
+  }, []);
+
+  const cargarArchivo = (e) => {
+    const archivo = e.target.files[0];
+    if (!archivo) return;
+    const lector = new FileReader();
+    lector.onload = () => {
+      try {
+        setDatos(validarDatos(JSON.parse(lector.result)));
+        setError("");
+        setSeleccion(null);
+        setVista("resumen");
+      } catch (err) {
+        setError(err.message);
+      }
+    };
+    lector.readAsText(archivo);
+    e.target.value = "";
+  };
+
+  const verFicha = (id) => {
+    setSeleccion(id);
+    setVista("fichas");
+  };
+
+  return (
+    <div className="app">
+      <header className="encabezado">
+        <div>
+          <h1>Ficha 360° de clientes</h1>
+          <p className="sub">
+            Green Services and Solutions
+            {datos && ` · datos ${datos.datos}, corte ${fecha(datos.generado)}`}
+          </p>
+        </div>
+        <label className="boton secundario">
+          Cargar otro archivo
+          <input type="file" accept=".json,application/json" onChange={cargarArchivo} hidden />
+        </label>
+      </header>
+
+      <nav className="pestanas" aria-label="Secciones">
+        {VISTAS.map(([clave, texto]) => (
+          <button key={clave} onClick={() => setVista(clave)} aria-current={vista === clave ? "page" : undefined}>
+            {texto}
+            {clave === "alertas" && datos && <span className="contador">{datos.resumen.alertas}</span>}
+          </button>
+        ))}
+      </nav>
+
+      <main>
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
+        {!datos && !error && <p>Cargando datos…</p>}
+        {datos && vista === "resumen" && <Resumen datos={datos} irAAlertas={() => setVista("alertas")} />}
+        {datos && vista === "fichas" && <Fichas datos={datos} seleccion={seleccion} setSeleccion={setSeleccion} chatUrl={config.chatUrl} />}
+        {datos && vista === "alertas" && <Alertas datos={datos} verFicha={verFicha} />}
+        {datos && vista === "calidad" && <Calidad calidad={datos.calidad} />}
+      </main>
+    </div>
+  );
+}
