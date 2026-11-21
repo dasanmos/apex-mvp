@@ -23,17 +23,6 @@ export default function App() {
   const [seleccion, setSeleccion] = useState(null);
   const [config, setConfig] = useState({ chatUrl: "" });
 
-  // Al abrir, carga el archivo de ejemplo (datos sintéticos) que viene en /public.
-  useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}fichas_ejemplo.json`)
-      .then((r) => {
-        if (!r.ok) throw new Error("No se encontró fichas_ejemplo.json. Ejecuta scripts/generar_fichas.py o carga un archivo.");
-        return r.json();
-      })
-      .then((d) => setDatos(validarDatos(d)))
-      .catch((e) => setError(e.message));
-  }, []);
-
   // config.json se puede editar en el sitio publicado, sin recompilar (ahí va la URL del chat de AWS).
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}config.json`)
@@ -117,7 +106,16 @@ export default function App() {
             {error}
           </p>
         )}
-        {!datos && !error && <p>Cargando datos…</p>}
+        {!datos && !error && (
+          <section className="vacio">
+            <h2>Aún no hay datos cargados</h2>
+            {puede(rol, "cargarArchivos") ? (
+              <p>Use «Cargar archivos» (arriba a la derecha) y suba clientes, ventas, productos, TRM y base instalada en CSV o Excel.</p>
+            ) : (
+              <p>Su rol es de consulta. Pídale a un analista o administrador que cargue los archivos.</p>
+            )}
+          </section>
+        )}
         {datos && vista === "resumen" && <Resumen datos={datos} irAAlertas={() => setVista("alertas")} />}
         {datos && vista === "fichas" && <Fichas datos={datos} seleccion={seleccion} setSeleccion={setSeleccion} chatUrl={config.chatUrl} />}
         {datos && vista === "alertas" && <Alertas datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} />}
