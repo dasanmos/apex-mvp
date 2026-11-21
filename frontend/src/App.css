@@ -154,3 +154,12 @@ th { font-size: 0.85rem; color: var(--suave); font-weight: 600; }
 .detectadas { margin: 0 0 1rem; font-size: 0.9rem; color: var(--suave, #555); }
 .detectadas summary { cursor: pointer; }
 .detectadas ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+
+/* Inicio de sesión y usuarios */
+.centrado { text-align: center; margin-top: 4rem; }
+.acciones { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.login { max-width: 22rem; margin: 10vh auto; padding: 1.5rem; background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); display: grid; gap: 0.9rem; }
+.login label, .form-usuario label { display: grid; gap: 0.25rem; font-size: 0.9rem; }
+.login input, .form-usuario input, .form-usuario select, td select { font: inherit; padding: 0.5rem; border: 1px solid var(--linea); border-radius: 6px; background: var(--fondo); color: var(--tinta); }
+.form-usuario { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; align-items: end; margin: 1rem 0; padding: 1rem; background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); }
+.form-usuario h3 { grid-column: 1 / -1; margin: 0; }
