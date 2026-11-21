@@ -36,7 +36,7 @@ export default function Registro({ logs, limpiar }) {
         </div>
       </div>
       <p className="nota">
-        Eventos de esta sesión (máximo 200). No incluye el texto de las preguntas ni datos de clientes y se borra al recargar la página.
+        Eventos de esta sesión (máximo 500). Al cargar archivos registra nombres, tamaños, columnas y conteos, pero nunca el contenido de las celdas ni el texto de las preguntas. Se borra al recargar la página.
       </p>
       {visibles.length ? (
         <div className="tabla-scroll">

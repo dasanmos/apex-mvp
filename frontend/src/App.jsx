@@ -27,7 +27,7 @@ export default function App() {
   const [logs, setLogs] = useState([]);
 
   // Registro de eventos de la sesión (nivel: info, aviso o error). Nunca recibe datos de clientes ni texto de preguntas.
-  const log = useCallback((nivel, mensaje) => setLogs((l) => [...l, { t: new Date(), nivel, mensaje }].slice(-200)), []);
+  const log = useCallback((nivel, mensaje) => setLogs((l) => [...l, { t: new Date(), nivel, mensaje }].slice(-500)), []);
 
   // config.json se puede editar en el sitio publicado, sin recompilar (ahí va la URL del chat de AWS).
   useEffect(() => {
@@ -49,16 +49,15 @@ export default function App() {
     e.target.value = "";
     if (!archivos.length) return;
     try {
-      const r = await leerArchivos(archivos);
+      const r = await leerArchivos(archivos, undefined, log);
       setDatos(r.datos);
       setDetectadas(r.detectadas);
       setError("");
       setSeleccion(null);
       setVista("resumen");
-      log("info", `Archivos leídos en el navegador: ${archivos.length} (${r.detectadas.length} tipos detectados)`);
     } catch (err) {
       setError(err.message);
-      log("error", `No se pudieron leer los archivos: ${err.message}`);
+      log("error", `Carga cancelada: ${err.message}`);
     }
   };
 
