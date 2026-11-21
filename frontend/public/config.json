@@ -1,1 +1,11 @@
-{ "chatUrl": "" }
+{
+  "chatUrl": "",
+  "firebase": {
+    "apiKey": "AIzaSyC7zb-d0QgH83yW6C4CXC-qAm9tpsx-Wao",
+    "authDomain": "ficha360-apex.firebaseapp.com",
+    "projectId": "ficha360-apex",
+    "storageBucket": "ficha360-apex.firebasestorage.app",
+    "messagingSenderId": "293595316143",
+    "appId": "1:293595316143:web:80540eadb598090f39795a"
+  }
+}
