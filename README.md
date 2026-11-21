@@ -79,7 +79,8 @@ pregunta se corta a 500 caracteres y el contexto a 6000. Para borrar todo: `aws 
 - [x] Chequeo de calidad (duplicados, IDs vacíos, ventas sin cliente, sin TRM).
 - [x] Chat por reglas (sin conexión) y chat con IA (AWS + OpenRouter).
 - [x] Hosting gratis.
-- [ ] Leer los CSV/Excel reales de la empresa (pendiente para el 21 de noviembre).
+- [x] Cargar CSV/Excel en el navegador (sin enviar datos a servidores); validado con el paquete de prueba el 21 de nov.
+- [ ] Probar con la muestra enmascarada real de la empresa (solo en local).
 - [ ] Tablero de márgenes con la TRM y reporte mensual (planificar).
 
-Detalle en [`docs/plan.md`](docs/plan.md). Supuestos y preguntas abiertas en [`docs/decisiones.md`](docs/decisiones.md).
+Bitácora del encuentro 2: [`docs/encuentro2.md`](docs/encuentro2.md). Detalle en [`docs/plan.md`](docs/plan.md). Supuestos y preguntas abiertas en [`docs/decisiones.md`](docs/decisiones.md).
