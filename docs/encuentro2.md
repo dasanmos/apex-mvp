@@ -37,6 +37,6 @@ La app ahora **lee archivos CSV o Excel** (clientes, ventas, productos, TRM y ba
 - Observado: **pendiente: el equipo la hace en la sesión y escribe aquí qué pasó, incluidos errores y comentarios.**
 
 ## 4. Mejoras para el próximo encuentro
-1. Confirmar con la organización qué es «com», la definición de cliente frío/frecuente/base instalada y el ID único (hoy usamos supuestos).
-2. Probar con una muestra enmascarada real, solo en local, y medir cuánto se reduce el tiempo de preparación frente al Excel manual.
-3. Segmentación por producto y tablero de márgenes con la TRM (pendiente de plan).
+1. Confirmar con la organización qué es «com», el ID único de cliente y cómo se definen cliente frío, frecuente y base instalada. En las pruebas los segmentos no coincidieron con la referencia del paquete (90 días y 8 compras) porque usamos supuestos propios (180 días y 4 compras).
+2. Poder elegir la fecha de corte y los umbrales en la pantalla, y conservar los datos cargados. Hoy el corte es la última venta y, al recargar la página, hay que volver a subir los archivos.
+3. Probar con una muestra enmascarada real, solo en local, y medir cuánto se reduce el tiempo de preparación frente al Excel manual. Además, aceptar archivos .xls antiguos (hoy solo .xlsx y CSV).
