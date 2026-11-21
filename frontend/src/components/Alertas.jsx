@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { cop, fecha, descargarCSV } from "../utils.js";
 
-export default function Alertas({ datos, verFicha }) {
+export default function Alertas({ datos, verFicha, puedeExportar = true }) {
   const alertas = useMemo(
     () => datos.clientes.filter((f) => f.alerta).sort((a, b) => b.dias_retraso - a.dias_retraso),
     [datos]
@@ -26,9 +26,9 @@ export default function Alertas({ datos, verFicha }) {
     <section>
       <div className="fila-titulo">
         <h2>Clientes con el ciclo de compra vencido</h2>
-        <button className="boton" onClick={exportar} disabled={!alertas.length}>
+        {puedeExportar && <button className="boton" onClick={exportar} disabled={!alertas.length}>
           Descargar CSV
-        </button>
+        </button>}
       </div>
       <p className="suave">Ordenados por días de retraso: arriba están los que llevan más tiempo sin comprar frente a lo habitual.</p>
       {alertas.length === 0 ? (
