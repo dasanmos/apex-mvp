@@ -131,7 +131,7 @@ export default function App() {
           {datos && vista === "resumen" && <Resumen datos={datos} irAAlertas={() => setVista("alertas")} />}
           {datos && vista === "fichas" && <Fichas datos={datos} seleccion={seleccion} setSeleccion={setSeleccion} chatUrl={config.chatUrl} log={log} />}
           {datos && vista === "alertas" && <Alertas datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} />}
-          {vista === "usuarios" && conLogin && puede(rol, "administrarUsuarios") && <Usuarios />}
+          {vista === "usuarios" && conLogin && puede(rol, "administrarUsuarios") && <Usuarios log={log} />}
           {datos && vista === "calidad" && <Calidad calidad={datos.calidad} />}
           {vista === "registro" && <Registro logs={logs} limpiar={() => setLogs([])} />}
         </main>
