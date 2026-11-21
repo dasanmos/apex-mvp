@@ -31,5 +31,5 @@ Sin `firebase` en `config.json` la app abre **sin login** (solo para desarrollo 
 
 ## Notas de seguridad
 - Los permisos de la interfaz (ocultar botones) no son una barrera por sí solos; las reglas de Firestore protegen la lista de usuarios.
-- El JSON de ejemplo (`fichas_ejemplo.json`) es sintético y se sirve públicamente con el sitio. **Nunca publiques datos reales.**
+- El sitio ya no trae clientes de ejemplo: todo se sube con «Cargar archivos» y vive solo en el navegador (al recargar se borra). **Nunca publiques datos reales en el repo.**
 - Desactivar un usuario bloquea su acceso a la app; para borrar su cuenta, hazlo en Authentication.
