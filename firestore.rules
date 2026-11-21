@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function perfil() { return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data; }
+    function esAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid))
+        && perfil().rol == 'admin' && perfil().activo == true;
+    }
+
+    match /usuarios/{uid} {
+      // Cada persona lee solo su perfil; el administrador lee y escribe todos.
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, create, update, delete: if esAdmin();
+    }
+  }
+}
