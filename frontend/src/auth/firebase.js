@@ -10,7 +10,7 @@ import {
   sendPasswordResetEmail,
   createUserWithEmailAndPassword,
 } from "firebase/auth";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, onSnapshot, serverTimestamp } from "firebase/firestore";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot, serverTimestamp } from "firebase/firestore";
 
 export const ROLES = {
   admin: "Administrador",
@@ -73,3 +73,14 @@ export async function crearUsuario({ nombre, correo, clave, rol }) {
 
 export const cambiarRol = (uid, rol) => updateDoc(doc(db(), "usuarios", uid), { rol });
 export const cambiarActivo = (uid, activo) => updateDoc(doc(db(), "usuarios", uid), { activo });
+
+// Edita nombre, rol y estado. El correo no se cambia desde aquí: modificar el correo de OTRA cuenta de Firebase
+// Authentication exige el Admin SDK (un servidor). Si hay que cambiarlo, se elimina el acceso y se crea de nuevo.
+export const editarUsuario = (uid, { nombre, rol, activo }) => updateDoc(doc(db(), "usuarios", uid), { nombre, rol, activo });
+
+// Quita el acceso a la app (borra el perfil en Firestore: sin perfil, la persona queda en «Sin acceso»).
+// La cuenta de Firebase Authentication NO se borra desde el navegador; eso se hace en la consola de Firebase.
+export const eliminarPerfil = (uid) => deleteDoc(doc(db(), "usuarios", uid));
+
+// Envía el correo de Firebase para que la persona elija una contraseña nueva.
+export const restablecerClave = (correo) => sendPasswordResetEmail(auth(), correo);
