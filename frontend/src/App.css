@@ -174,7 +174,7 @@ th { font-size: 0.85rem; color: var(--suave); font-weight: 700; }
 
 @media (max-width: 900px) {
   .dos-columnas { grid-template-columns: 1fr; }
-  .lista { max-height: 40vh; }
+  .lista { max-height: 65vh; }
   .pestanas { margin-left: 0; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
@@ -206,3 +206,22 @@ th { font-size: 0.85rem; color: var(--suave); font-weight: 700; }
 .login input, .form-usuario input, .form-usuario select, td select { font: inherit; padding: 0.5rem; border: 1px solid var(--linea); border-radius: 6px; background: var(--fondo); color: var(--tinta); }
 .form-usuario { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; align-items: end; margin: 1rem 0; padding: 1rem; background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); }
 .form-usuario h3 { grid-column: 1 / -1; margin: 0; }
+
+/* Pop-out de la ficha en móvil: hoja inferior sobre un fondo oscuro */
+dialog.popout {
+  width: 100%; max-width: 100%; max-height: 92vh; max-height: 92dvh; margin: auto 0 0; padding: 0;
+  border: 0; border-radius: 16px 16px 0 0; background: var(--fondo); color: var(--tinta);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+dialog.popout::backdrop { background: rgba(20, 23, 40, 0.6); }
+.popout-barra {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.6rem 1rem; background: var(--marino); color: #fff;
+}
+.popout-barra .boton.secundario { color: #fff; border-color: rgba(255, 255, 255, 0.4); padding: 0.35rem 0.9rem; }
+.popout .ficha { border: 0; border-radius: 0; background: var(--fondo); padding: 1rem; }
+body:has(dialog.popout[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog.popout[open] { animation: popout-subir 0.2s ease-out; }
+  @keyframes popout-subir { from { transform: translateY(32px); opacity: 0; } }
+}
