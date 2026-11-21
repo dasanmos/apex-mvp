@@ -3,7 +3,7 @@ import LineaCompras from "./LineaCompras.jsx";
 import Chat from "./Chat.jsx";
 import { SEGMENTOS, cop, usd, fecha } from "../utils.js";
 
-export default function Fichas({ datos, seleccion, setSeleccion, chatUrl }) {
+export default function Fichas({ datos, seleccion, setSeleccion, chatUrl, log }) {
   const [q, setQ] = useState("");
   const [segmento, setSegmento] = useState("Todos");
 
@@ -86,7 +86,7 @@ export default function Fichas({ datos, seleccion, setSeleccion, chatUrl }) {
             </table>
           </div>
 
-          <Chat key={ficha.id} ficha={ficha} chatUrl={chatUrl} />
+          <Chat key={ficha.id} ficha={ficha} chatUrl={chatUrl} log={log} />
         </article>
       )}
     </div>

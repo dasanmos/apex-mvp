@@ -2,7 +2,7 @@ import { useState } from "react";
 import { SUGERENCIAS, respuestaLocal } from "../chatLocal.js";
 
 // Con chatUrl: pregunta a la IA (AWS Lambda + OpenRouter). Sin chatUrl: responde por reglas, en el navegador.
-export default function Chat({ ficha, chatUrl }) {
+export default function Chat({ ficha, chatUrl, log = () => {} }) {
   const [pregunta, setPregunta] = useState("");
   const [mensajes, setMensajes] = useState([]);
   const [enviando, setEnviando] = useState(false);
@@ -15,10 +15,13 @@ export default function Chat({ ficha, chatUrl }) {
     agregar("yo", q);
     setPregunta("");
     if (!chatUrl) {
+      log("info", `Pregunta sobre ${ficha.id} respondida por reglas (${q.length} caracteres)`);
       agregar("bot", respuestaLocal(ficha, q));
       return;
     }
     setEnviando(true);
+    log("info", `Pregunta sobre ${ficha.id} enviada a la IA (${q.length} caracteres)`);
+    const inicio = performance.now();
     const { compras, ...resto } = ficha;
     try {
       const r = await fetch(chatUrl, {
@@ -26,9 +29,11 @@ export default function Chat({ ficha, chatUrl }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ pregunta: q, contexto: { ...resto, compras: compras.slice(-8) } }),
       });
-      if (!r.ok) throw new Error(String(r.status));
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
       agregar("bot", (await r.json()).respuesta);
-    } catch {
+      log("info", `Respuesta de la IA recibida en ${Math.round(performance.now() - inicio)} ms`);
+    } catch (e) {
+      log("error", `Falló la IA (${e.message}); se usó la respuesta por reglas`);
       agregar("bot", "No pude conectar con la IA. Respuesta por reglas: " + respuestaLocal(ficha, q));
     }
     setEnviando(false);
@@ -36,7 +41,7 @@ export default function Chat({ ficha, chatUrl }) {
 
   return (
     <section className="chat">
-      <h3>Preguntar sobre {ficha.nombre}</h3>
+      <h3>Pregúntale a la ficha</h3>
       <p className="nota">
         {chatUrl
           ? "Asistente con IA (AWS y OpenRouter). Solo usa datos de prueba."
@@ -58,8 +63,8 @@ export default function Chat({ ficha, chatUrl }) {
         {enviando && <p className="burbuja bot suave">Consultando…</p>}
       </div>
       <form onSubmit={(e) => { e.preventDefault(); preguntar(pregunta); }} className="fila-chat">
-        <input value={pregunta} onChange={(e) => setPregunta(e.target.value)} placeholder="Escribe tu pregunta" aria-label="Pregunta" />
-        <button className="boton" disabled={enviando}>Preguntar</button>
+        <input value={pregunta} onChange={(e) => setPregunta(e.target.value)} placeholder="Escribe tu pregunta…" aria-label={`Pregunta sobre ${ficha.nombre}`} />
+        <button className="boton" disabled={enviando}>Enviar</button>
       </form>
     </section>
   );
