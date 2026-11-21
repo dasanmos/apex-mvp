@@ -9,7 +9,7 @@ Fechas de la hackatón: 14, 21 y 28 de noviembre de 2026.
 - [x] Ficha 360° por cliente
 - [x] Alerta de ciclo de compra vencido
 - [x] Procesar solo datos de prueba enmascarados, en local
-- [ ] Cargar archivos CSV o Excel de la empresa (hoy la app carga el JSON ya procesado)
+- [x] Cargar archivos CSV o Excel (en el navegador; validado con el paquete de prueba, 21 nov)
 
 **Debería tener**
 - [x] Segmentos frío, frecuente y base instalada

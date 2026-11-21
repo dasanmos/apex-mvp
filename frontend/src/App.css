@@ -150,3 +150,7 @@ th { font-size: 0.85rem; color: var(--suave); font-weight: 600; }
 .burbuja.bot { align-self: flex-start; background: var(--neutro-fondo); }
 .fila-chat { display: flex; gap: 0.5rem; }
 .fila-chat input { flex: 1; min-width: 0; padding: 0.5rem 0.6rem; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--superficie); }
+
+.detectadas { margin: 0 0 1rem; font-size: 0.9rem; color: var(--suave, #555); }
+.detectadas summary { cursor: pointer; }
+.detectadas ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }

@@ -4,6 +4,7 @@ import Fichas from "./components/Fichas.jsx";
 import Alertas from "./components/Alertas.jsx";
 import Calidad from "./components/Calidad.jsx";
 import { fecha, validarDatos } from "./utils.js";
+import { leerArchivos } from "./lector.js";
 
 const VISTAS = [
   ["resumen", "Resumen"],
@@ -38,22 +39,24 @@ export default function App() {
       .catch(() => {});
   }, []);
 
-  const cargarArchivo = (e) => {
-    const archivo = e.target.files[0];
-    if (!archivo) return;
-    const lector = new FileReader();
-    lector.onload = () => {
-      try {
-        setDatos(validarDatos(JSON.parse(lector.result)));
-        setError("");
-        setSeleccion(null);
-        setVista("resumen");
-      } catch (err) {
-        setError(err.message);
-      }
-    };
-    lector.readAsText(archivo);
+  const [detectadas, setDetectadas] = useState([]);
+
+  // Acepta uno o varios archivos: CSV/Excel (clientes, ventas, TRM, productos, base instalada) o el JSON ya procesado.
+  // Todo se procesa en el navegador; los archivos no se envían a ningún servidor.
+  const cargarArchivos = async (e) => {
+    const archivos = [...e.target.files];
     e.target.value = "";
+    if (!archivos.length) return;
+    try {
+      const r = await leerArchivos(archivos);
+      setDatos(r.datos);
+      setDetectadas(r.detectadas);
+      setError("");
+      setSeleccion(null);
+      setVista("resumen");
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   const verFicha = (id) => {
@@ -72,8 +75,8 @@ export default function App() {
           </p>
         </div>
         <label className="boton secundario">
-          Cargar otro archivo
-          <input type="file" accept=".json,application/json" onChange={cargarArchivo} hidden />
+          Cargar archivos (CSV, Excel o JSON)
+          <input type="file" multiple accept=".csv,.xlsx,.json,application/json,text/csv" onChange={cargarArchivos} hidden />
         </label>
       </header>
 
@@ -87,6 +90,16 @@ export default function App() {
       </nav>
 
       <main>
+        {detectadas.length > 0 && (
+          <details className="detectadas">
+            <summary>Archivos leídos ({detectadas.length}) · procesados en su navegador, no se envían a ningún servidor</summary>
+            <ul>
+              {detectadas.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          </details>
+        )}
         {error && (
           <p className="error" role="alert">
             {error}
