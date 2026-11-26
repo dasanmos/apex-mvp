@@ -130,8 +130,10 @@ def construir_fichas(con, hoy):
             continue
         ultima = h.fecha.max()
         dias_sin = int((hoy - ultima).days)
-        ciclo = _num(h.fecha.diff().dt.days.median())   # ciclo habitual = mediana entre compras
-        n12 = int((h.fecha > hoy - pd.Timedelta(days=365)).sum())
+        # Una «compra» es un día con compras: varias líneas del mismo día cuentan una vez (igual que la app).
+        dias = h.fecha.drop_duplicates()
+        ciclo = _num(dias.diff().dt.days.median())       # ciclo habitual = mediana entre compras
+        n12 = int((dias > hoy - pd.Timedelta(days=365)).sum())
         if dias_sin > UMBRAL_FRIO_DIAS:
             segmento = "Frío"
         elif n12 >= MIN_COMPRAS_FRECUENTE:
@@ -149,10 +151,10 @@ def construir_fichas(con, hoy):
             "ciclo_dias": ciclo,
             "dias_retraso": round(dias_sin - ciclo) if alerta else 0,
             "alerta": bool(alerta),
-            "n_compras": int(len(h)),
+            "n_compras": int(len(dias)),
             "compras_12m": n12,
             "total_cop": int(h.valor_cop.sum()),
-            "ticket_promedio_cop": int(h.valor_cop.mean()),
+            "ticket_promedio_cop": int(h.valor_cop.sum() / len(dias)),
             "compras": [
                 {
                     "fecha": r.fecha.strftime("%Y-%m-%d"),
