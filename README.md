@@ -25,14 +25,32 @@ datos sintéticos  une por     ficha 360°, segmentos,   fichas, alertas,   la c
 | `aws/` | Chat con IA: función Lambda, plantilla CloudFormation y script de despliegue. |
 | `docs/` | Decisiones técnicas, supuestos y plan de trabajo. |
 
+## Módulos de la app
+
+| Grupo | Módulo | Qué hace |
+| --- | --- | --- |
+| General | **Inicio** | Arrastrar y soltar CSV, Excel o JSON; datos de ejemplo; estado de la base local e historial de cargas. |
+| General | **Panel** y **Resumen** | Indicadores, tendencias de 12 meses, TRM, segmentos y reglas en uso. |
+| Clientes | **Clientes**, **Fichas 360°**, **Alertas**, **Vencimientos** | Búsqueda, filtros, orden, favoritos, línea de compras, chat de la ficha y exportación a CSV. |
+| Datos | **Calidad**, **Configuración**, **Registro**, **Usuarios** | Chequeo de calidad, umbrales editables con vista previa, bitácora de la sesión y roles (solo administradores). |
+
+- **Base de datos local:** lo cargado se guarda en **IndexedDB** del navegador y se restaura al abrir la app.
+  Nunca sale del equipo (no hay servidor de datos); se borra desde *Inicio → Borrar datos locales*.
+- **Menú lateral** plegable por módulos (cajón con botón de hamburguesa en celular), URL por vista (`#/alertas`),
+  transiciones entre vistas (View Transitions API), modo claro/oscuro y avisos.
+- **Carga flexible:** CSV con `,` o `;`, encabezados con mayúsculas, tildes o espacios, fechas `AAAA-MM-DD` o
+  `DD/MM/AAAA`, números como `1.234.567,50` y celdas de fecha de Excel.
+- **Una compra = un día con compras** del cliente (varias líneas el mismo día cuentan una vez), igual en la app y en Python.
+
 ## 1. Ver la app en tu computador
 
 ```bash
 pip install pandas numpy
-python scripts/generar_fichas.py        # opcional: ya viene un JSON de ejemplo
+python scripts/generar_fichas.py        # opcional: genera un JSON de ejemplo para cargar
 cd frontend && npm install && npm run dev   # http://localhost:5173
 ```
 
+Sin archivos a mano, use **Inicio → Usar datos de ejemplo** (sintéticos, generados en el navegador).
 El chat funciona de inmediato en **modo sin conexión** (responde por reglas en el navegador, sin enviar datos a nadie).
 
 ## 2. Hosting gratis
@@ -80,6 +98,7 @@ pregunta se corta a 500 caracteres y el contexto a 6000. Para borrar todo: `aws 
 - [x] Chat por reglas (sin conexión) y chat con IA (AWS + OpenRouter).
 - [x] Hosting gratis.
 - [x] Cargar CSV/Excel en el navegador (sin enviar datos a servidores); validado con el paquete de prueba el 21 de nov.
+- [x] Base de datos local (IndexedDB), menú por módulos, configuración de reglas y transiciones (26 de nov).
 - [ ] Probar con la muestra enmascarada real de la empresa (solo en local).
 - [ ] Tablero de márgenes con la TRM y reporte mensual (planificar).
 
