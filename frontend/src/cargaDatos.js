@@ -9,8 +9,22 @@ export const PARAMS_POR_DEFECTO = {
 };
 
 // ---------- CSV ----------
+// Excel en español guarda los CSV con «;» (la coma es el separador decimal). Se detecta por la primera línea.
+export function detectarSeparador(texto) {
+  const primera = texto.slice(0, texto.search(/\r?\n|$/));
+  const cuenta = { ",": 0, ";": 0, "\t": 0 };
+  let entreComillas = false;
+  for (const c of primera) {
+    if (c === '"') entreComillas = !entreComillas;
+    else if (!entreComillas && c in cuenta) cuenta[c]++;
+  }
+  const [sep, n] = Object.entries(cuenta).sort((a, b) => b[1] - a[1])[0];
+  return n > 0 ? sep : ",";
+}
+
 export function parsearCSV(texto) {
   const t = texto.replace(/^﻿/, "");
+  const sep = detectarSeparador(t);
   const filas = [];
   let fila = [];
   let celda = "";
@@ -24,7 +38,7 @@ export function parsearCSV(texto) {
       } else if (c === '"') entreComillas = false;
       else celda += c;
     } else if (c === '"') entreComillas = true;
-    else if (c === ",") {
+    else if (c === sep) {
       fila.push(celda);
       celda = "";
     } else if (c === "\n" || c === "\r") {
@@ -40,10 +54,20 @@ export function parsearCSV(texto) {
   return filasAObjetos(filas);
 }
 
+// «Cliente ID», «cliente_id» y «CLIENTE-ID» son la misma columna: minúsculas, sin tildes, con guion bajo.
+export const normalizarEncabezado = (h) =>
+  String(h ?? "")
+    .trim()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_|_$/g, "");
+
 // Matriz (primera fila = encabezados) → lista de objetos.
 export function filasAObjetos(matriz) {
   if (!matriz.length) return [];
-  const enc = matriz[0].map((h) => String(h ?? "").trim());
+  const enc = matriz[0].map(normalizarEncabezado);
   return matriz.slice(1).map((f) => Object.fromEntries(enc.map((h, i) => [h, f[i] ?? ""])));
 }
 
@@ -70,23 +94,45 @@ export function detectarTabla(filas) {
 const MS_DIA = 86400000;
 const esIso = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s);
 
-// Acepta "2026-02-30" como inválida (el motor de fechas la «corrige», aquí no).
-function aDia(valor) {
-  if (valor instanceof Date) return Math.floor(Date.UTC(valor.getFullYear(), valor.getMonth(), valor.getDate()) / MS_DIA);
-  const s = String(valor ?? "").trim().slice(0, 10);
-  if (!esIso(s)) return null;
-  const [a, m, d] = s.split("-").map(Number);
+// Fechas aceptadas: AAAA-MM-DD (con o sin hora), DD/MM/AAAA o DD-MM-AAAA, y celdas de fecha de Excel.
+// "2026-02-30" se rechaza (el motor de fechas la «corrige», aquí no).
+export function aDia(valor) {
+  // read-excel-file entrega las fechas a medianoche UTC: se leen en UTC para no correrlas un día en Colombia.
+  if (valor instanceof Date) return Number.isNaN(valor.getTime()) ? null : Math.floor(Date.UTC(valor.getUTCFullYear(), valor.getUTCMonth(), valor.getUTCDate()) / MS_DIA);
+  const s = String(valor ?? "").trim();
+  let a, m, d;
+  if (esIso(s.slice(0, 10))) [a, m, d] = s.slice(0, 10).split("-").map(Number);
+  else {
+    const r = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?:\s|$)/.exec(s);
+    if (!r) return null;
+    [d, m, a] = [Number(r[1]), Number(r[2]), Number(r[3])];
+  }
   const t = Date.UTC(a, m - 1, d);
   const f = new Date(t);
   if (f.getUTCFullYear() !== a || f.getUTCMonth() !== m - 1 || f.getUTCDate() !== d) return null;
   return t / MS_DIA;
 }
 const aIso = (dia) => new Date(dia * MS_DIA).toISOString().slice(0, 10);
-const numero = (v) => {
+
+// Números en formato de Colombia o internacional: "1.234.567", "1.234,50", "1234.5", "$ 12.500", "15%".
+export function numero(v) {
   if (v === "" || v == null) return null;
-  const n = Number(v);
+  if (typeof v === "number") return Number.isFinite(v) ? v : null;
+  let s = String(v).trim().replace(/[\s$%]|COP|USD/gi, "");
+  if (!s) return null;
+  const coma = s.lastIndexOf(",");
+  const punto = s.lastIndexOf(".");
+  if (coma >= 0 && punto >= 0) {
+    // El último separador es el decimal.
+    s = coma > punto ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, "");
+  } else if (coma >= 0) {
+    s = /^-?[1-9]\d{0,2}(,\d{3}){2,}$/.test(s) ? s.replace(/,/g, "") : s.replace(",", ".");
+  } else if (/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s)) {
+    s = s.replace(/\./g, ""); // "12.500" o "1.234.567": puntos de miles
+  }
+  const n = Number(s);
   return Number.isFinite(n) ? n : null;
-};
+}
 const mediana = (xs) => {
   if (!xs.length) return null;
   const s = [...xs].sort((a, b) => a - b);
@@ -198,7 +244,8 @@ export function construirDatos(tablas, opciones = {}) {
   calidad.ventas_limpias = limpias.length;
 
   // --- Corte, base instalada y fichas ---
-  const corte = p.fecha_corte ? aDia(p.fecha_corte) : limpias.length ? Math.max(...limpias.map((x) => x.dia)) : aDia(new Date());
+  // reduce y no Math.max(...): con cientos de miles de ventas el spread desborda la pila.
+  const corte = p.fecha_corte ? aDia(p.fecha_corte) : limpias.length ? limpias.reduce((m, x) => (x.dia > m ? x.dia : m), -Infinity) : aDia(new Date());
   if (corte == null) throw new Error("La fecha de corte no es válida (use AAAA-MM-DD).");
 
   const conBase = new Set();
@@ -223,7 +270,8 @@ export function construirDatos(tablas, opciones = {}) {
     // Ciclo = mediana de días entre fechas distintas de compra (varias líneas el mismo día cuentan una vez).
     const fechas = [...new Set(hist.map((h) => h.dia))];
     const ciclo = mediana(fechas.slice(1).map((d, i) => d - fechas[i]));
-    const n12 = hist.filter((h) => h.dia > corte - 365).length;
+    // Una «compra» es un día con compras (un pedido con 4 productos no vuelve «Frecuente» a nadie).
+    const n12 = fechas.filter((d) => d > corte - 365).length;
     const segmento = diasSin > p.umbral_frio_dias ? "Frío" : n12 >= p.min_compras_frecuente ? "Frecuente" : "Ocasional";
     const alerta = ciclo != null && diasSin > ciclo * p.factor_ciclo;
     const total = hist.reduce((s, h) => s + h.valorCop, 0);
@@ -237,10 +285,11 @@ export function construirDatos(tablas, opciones = {}) {
       ciclo_dias: ciclo,
       dias_retraso: alerta ? Math.round(diasSin - ciclo) : 0,
       alerta,
-      n_compras: hist.length,
+      n_compras: fechas.length,
+      n_lineas: hist.length,
       compras_12m: n12,
       total_cop: Math.round(total),
-      ticket_promedio_cop: Math.round(total / hist.length),
+      ticket_promedio_cop: Math.round(total / fechas.length),
       compras: hist.map((h) => ({
         fecha: aIso(h.dia),
         producto: h.producto,
@@ -283,14 +332,15 @@ function construirPanel({ limpias, fichas, corte, trmPorDia, trmEn, base, client
     const d = new Date(Date.UTC(fc.getUTCFullYear(), fc.getUTCMonth() - i, 1));
     meses.push(d.toISOString().slice(0, 7));
   }
-  const acum = new Map(meses.map((m) => [m, { mes: m, ingreso_cop: 0, compras: 0, clientes: new Set() }]));
+  // «compras» = días con compra por cliente (igual que en las fichas), no líneas de venta.
+  const acum = new Map(meses.map((m) => [m, { mes: m, ingreso_cop: 0, compras: new Set(), clientes: new Set() }]));
   const porProducto = new Map();
   for (const v of limpias) {
     if (v.dia > corte) continue;
     const a = acum.get(mesDe(v.dia));
     if (!a) continue;
     a.ingreso_cop += v.valorCop;
-    a.compras += 1;
+    a.compras.add(`${v.id}|${v.dia}`);
     a.clientes.add(v.id);
     const q = porProducto.get(v.producto) ?? { producto: v.producto, ingreso_cop: 0, compras: 0 };
     q.ingreso_cop += v.valorCop;
@@ -299,7 +349,7 @@ function construirPanel({ limpias, fichas, corte, trmPorDia, trmEn, base, client
   }
   const mensual = meses.map((m) => {
     const a = acum.get(m);
-    return { mes: m, ingreso_cop: Math.round(a.ingreso_cop), compras: a.compras, clientes: a.clientes.size };
+    return { mes: m, ingreso_cop: Math.round(a.ingreso_cop), compras: a.compras.size, clientes: a.clientes.size };
   });
   const ultimo = mensual[mensual.length - 1];
   const previo = mensual[mensual.length - 2];

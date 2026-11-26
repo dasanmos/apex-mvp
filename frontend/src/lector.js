@@ -32,7 +32,8 @@ const columnas = (filas) => {
   return c.length ? c.join(", ") : "sin columnas";
 };
 
-// Lee archivos .json (ficha ya procesada), .csv o .xlsx y devuelve { datos, detectadas }.
+// Lee archivos .json (ficha ya procesada), .csv o .xlsx y devuelve { datos, detectadas, tablas, archivos }.
+// `tablas` (las filas leídas) se guardan en la base local para recalcular cuando cambien los parámetros.
 // `registrar(nivel, mensaje)` es opcional: recibe el detalle de cada paso (nombres, tamaños, columnas y conteos;
 // nunca los valores de las celdas) para el panel de Registro.
 export async function leerArchivos(archivos, opciones, registrar = () => {}) {
@@ -51,7 +52,7 @@ export async function leerArchivos(archivos, opciones, registrar = () => {}) {
         const datos = validarDatos(JSON.parse(await archivo.text()));
         registrar("info", `JSON válido: ${datos.clientes.length} clientes ya procesados`);
         registrar("info", `Carga terminada en ${Math.round(performance.now() - inicio)} ms`);
-        return { datos, detectadas: [archivo.name] };
+        return { datos, detectadas: [archivo.name], tablas: null, archivos: [{ nombre: archivo.name, tamano: archivo.size }] };
       }
 
       let hojas;
@@ -111,5 +112,14 @@ export async function leerArchivos(archivos, opciones, registrar = () => {}) {
     `Fichas: ${r.clientes} clientes (${Object.entries(r.por_segmento).map(([s, n]) => `${n} ${s.toLowerCase()}`).join(", ")}), ${r.alertas} con ciclo vencido, ${r.base_instalada} con base instalada; corte ${datos.generado}`
   );
   registrar("info", `Carga terminada en ${Math.round(performance.now() - inicio)} ms`);
-  return { datos, detectadas };
+  return { datos, detectadas, tablas, archivos: archivos.map((a) => ({ nombre: a.name, tamano: a.size })) };
+}
+
+// Mismo registro detallado para tablas que ya están en memoria (datos de ejemplo o base local).
+export function construirDesdeTablas(tablas, opciones, registrar = () => {}) {
+  const inicio = performance.now();
+  const datos = construirDatos(tablas, opciones);
+  const r = datos.resumen;
+  registrar("info", `Fichas recalculadas: ${r.clientes} clientes, ${r.alertas} con ciclo vencido (${Math.round(performance.now() - inicio)} ms)`);
+  return datos;
 }
