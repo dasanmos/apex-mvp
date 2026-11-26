@@ -8,14 +8,20 @@ import Alertas from "./components/Alertas.jsx";
 import Calidad from "./components/Calidad.jsx";
 import { fecha, validarDatos } from "./utils.js";
 import { leerArchivos } from "./lector.js";
+import TablaClientes from "./components/TablaClientes.jsx";
+import Vencimientos from "./components/Vencimientos.jsx";
+import Buscador from "./components/Buscador.jsx";
+import { useFavoritos } from "./hooks/useFavoritos.js";
 import Usuarios from "./components/Usuarios.jsx";
 import { useSesion, puede } from "./auth/Sesion.jsx";
 
 const VISTAS = [
   ["panel", "Panel"],
   ["resumen", "Resumen"],
+  ["clientes", "Clientes"],
   ["fichas", "Fichas"],
   ["alertas", "Alertas"],
+  ["vencimientos", "Vencimientos"],
   ["calidad", "Calidad de datos"],
   ["registro", "Registro"],
 ];
@@ -29,6 +35,21 @@ export default function App() {
   const [seleccion, setSeleccion] = useState(null);
   const [config, setConfig] = useState({ chatUrl: "" });
   const [logs, setLogs] = useState([]);
+  const [favs, alternarFav] = useFavoritos();
+  const [buscando, setBuscando] = useState(false);
+
+  // Ctrl+K (o «/» fuera de un campo de texto) abre la búsqueda rápida de clientes.
+  useEffect(() => {
+    const f = (e) => {
+      const enCampo = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+      if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !enCampo)) {
+        e.preventDefault();
+        setBuscando(true);
+      }
+    };
+    window.addEventListener("keydown", f);
+    return () => window.removeEventListener("keydown", f);
+  }, []);
 
   // Registro de eventos de la sesión (nivel: info, aviso o error). Nunca recibe datos de clientes ni texto de preguntas.
   const log = useCallback((nivel, mensaje) => setLogs((l) => [...l, { t: new Date(), nivel, mensaje }].slice(-500)), []);
@@ -86,10 +107,16 @@ export default function App() {
               <button key={clave} onClick={() => setVista(clave)} aria-current={vista === clave ? "page" : undefined}>
                 {texto}
                 {clave === "alertas" && datos && <span className="contador">{datos.resumen.alertas}</span>}
+                {clave === "vencimientos" && datos?.panel && <span className="contador">{datos.panel.kpis.vencen_30}</span>}
               </button>
             ))}
           </nav>
           <div className="acciones">
+            {datos && (
+              <button className="boton secundario" onClick={() => setBuscando(true)} title="Atajo: Ctrl+K o /">
+                Buscar cliente <kbd>Ctrl K</kbd>
+              </button>
+            )}
             <button className="tema-boton" onClick={alternarTema} aria-pressed={tema === "dark"} aria-label={tema === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <g className="sol"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></g>
@@ -141,13 +168,16 @@ export default function App() {
           )}
           {datos && vista === "panel" && <Panel datos={datos} irAAlertas={() => setVista("alertas")} verFicha={verFicha} />}
           {datos && vista === "resumen" && <Resumen datos={datos} irAAlertas={() => setVista("alertas")} />}
-          {datos && vista === "fichas" && <Fichas datos={datos} seleccion={seleccion} setSeleccion={setSeleccion} chatUrl={config.chatUrl} log={log} />}
-          {datos && vista === "alertas" && <Alertas datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} />}
+          {datos && vista === "fichas" && <Fichas datos={datos} seleccion={seleccion} setSeleccion={setSeleccion} chatUrl={config.chatUrl} log={log} favs={favs} alternarFav={alternarFav} />}
+          {datos && vista === "clientes" && <TablaClientes datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} favs={favs} alternarFav={alternarFav} />}
+          {datos && vista === "alertas" && <Alertas datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} favs={favs} alternarFav={alternarFav} />}
+          {datos && vista === "vencimientos" && <Vencimientos datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} />}
           {vista === "usuarios" && conLogin && puede(rol, "administrarUsuarios") && <Usuarios log={log} />}
           {datos && vista === "calidad" && <Calidad calidad={datos.calidad} />}
           {vista === "registro" && <Registro logs={logs} limpiar={() => setLogs([])} />}
         </main>
       </div>
+      {datos && <Buscador abierto={buscando} cerrar={() => setBuscando(false)} clientes={datos.clientes} elegir={verFicha} />}
     </>
   );
 }
