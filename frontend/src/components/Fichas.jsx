@@ -2,24 +2,46 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import LineaCompras from "./LineaCompras.jsx";
 import Chat from "./Chat.jsx";
 import useMovil from "../useMovil.js";
-import { SEGMENTOS, cop, usd, fecha } from "../utils.js";
+import Paginacion from "./Paginacion.jsx";
+import Estrella from "./Estrella.jsx";
+import { useLista } from "../hooks/useLista.js";
+import { SEGMENTOS, cop, usd, fecha, descargarCSV } from "../utils.js";
 
-export default function Fichas({ datos, seleccion, setSeleccion, chatUrl, log }) {
-  const [q, setQ] = useState("");
+const COMPARADORES = {
+  nombre: (a, b) => a.nombre.localeCompare(b.nombre, "es"),
+  retraso: (a, b) => a.dias_retraso - b.dias_retraso,
+  total: (a, b) => a.total_cop - b.total_cop,
+  reciente: (a, b) => a.ultima_compra.localeCompare(b.ultima_compra),
+};
+const ORDENES = [
+  ["nombre", 1, "Nombre (A–Z)"],
+  ["retraso", -1, "Mayor retraso"],
+  ["total", -1, "Mayor total comprado"],
+  ["reciente", -1, "Compra más reciente"],
+  ["reciente", 1, "Compra más antigua"],
+];
+
+export default function Fichas({ datos, seleccion, setSeleccion, chatUrl, log, favs, alternarFav }) {
   const [segmento, setSegmento] = useState("Todos");
+  const [estado, setEstado] = useState("Todos");
   const movil = useMovil();
   // En móvil la ficha se abre en una ventana emergente (hoja inferior); si se llega desde Alertas, ya viene abierta.
   const [abierta, setAbierta] = useState(() => movil && seleccion != null);
   const dialogo = useRef(null);
 
-  const lista = useMemo(() => {
-    const t = q.trim().toLowerCase();
-    return datos.clientes.filter(
-      (f) => (segmento === "Todos" || f.segmento === segmento) && (f.nombre + " " + f.id).toLowerCase().includes(t)
-    );
-  }, [datos, q, segmento]);
+  const filtrar = useMemo(
+    () => (c, t) =>
+      (segmento === "Todos" || c.segmento === segmento) &&
+      (estado === "Todos" || (estado === "alerta" && c.alerta) || (estado === "base" && c.base_instalada) || (estado === "fav" && favs?.has(c.id))) &&
+      (!t || (c.nombre + " " + c.id).toLowerCase().includes(t)),
+    [segmento, estado, favs]
+  );
+  const L = useLista(datos.clientes, { filtrar, comparadores: COMPARADORES, ordenInicial: { clave: "nombre", dir: 1 }, tamano: 25 });
+  const lista = L.filtrados;
+  const q = L.q;
 
   const ficha = datos.clientes.find((f) => f.id === seleccion) ?? lista[0];
+  const exportarFicha = () => descargarCSV(`ficha_${ficha.id}.csv`, ficha.compras.map((c) => ({ cliente: ficha.nombre, ...c })));
 
   // <dialog> nativo: el navegador se encarga del foco, de la tecla Escape y de bloquear lo de atrás.
   useEffect(() => {
@@ -43,7 +65,7 @@ export default function Fichas({ datos, seleccion, setSeleccion, chatUrl, log })
 
   const detalle = ficha && (
     <>
-      <h2>{ficha.nombre}</h2>
+      <div className="fila-titulo"><h2>{ficha.nombre} <Estrella activo={favs?.has(ficha.id)} alternar={() => alternarFav?.(ficha.id)} nombre={ficha.nombre} /></h2><span className="acciones-ficha"><button className="boton secundario" onClick={exportarFicha}>Compras CSV</button><button className="boton secundario" onClick={() => window.print()}>Imprimir</button></span></div>
       <p className="marcas">
         <span className={`insignia seg-${ficha.segmento}`}>{ficha.segmento}</span>
         {ficha.base_instalada && <span className="insignia neutro">Base instalada</span>}
@@ -89,21 +111,41 @@ export default function Fichas({ datos, seleccion, setSeleccion, chatUrl, log })
       <aside>
         <label className="campo">
           Buscar cliente
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nombre o ID, por ejemplo C007" />
+          <input type="search" value={q} onChange={(e) => L.setQ(e.target.value)} placeholder="Nombre o ID, por ejemplo C007" />
         </label>
+        <div className="fila-campos">
+          <label className="campo">
+            Segmento
+            <select value={segmento} onChange={(e) => setSegmento(e.target.value)}>
+              {["Todos", ...SEGMENTOS].map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </label>
+          <label className="campo">
+            Estado
+            <select value={estado} onChange={(e) => setEstado(e.target.value)}>
+              <option value="Todos">Todos</option>
+              <option value="alerta">Ciclo vencido</option>
+              <option value="base">Base instalada</option>
+              <option value="fav">Favoritos ★</option>
+            </select>
+          </label>
+        </div>
         <label className="campo">
-          Segmento
-          <select value={segmento} onChange={(e) => setSegmento(e.target.value)}>
-            {["Todos", ...SEGMENTOS].map((s) => (
-              <option key={s}>{s}</option>
+          Ordenar por
+          <select value={`${L.orden.clave}|${L.orden.dir}`} onChange={(e) => { const [k, d] = e.target.value.split("|"); L.setOrden({ clave: k, dir: Number(d) }); }}>
+            {ORDENES.map(([k, d, t]) => (
+              <option key={t} value={`${k}|${d}`}>{t}</option>
             ))}
           </select>
         </label>
+        <p className="contador-lista" aria-live="polite">{lista.length.toLocaleString("es-CO")} de {datos.clientes.length.toLocaleString("es-CO")} clientes</p>
         <ul className="lista">
-          {lista.map((f) => (
+          {L.visibles.map((f) => (
             <li key={f.id}>
               <button onClick={() => elegir(f.id)} aria-current={ficha?.id === f.id ? "true" : undefined} aria-haspopup={movil ? "dialog" : undefined}>
-                <span>{f.nombre}</span>
+                <span>{favs?.has(f.id) ? "★ " : ""}{f.nombre}</span>
                 <span className="marcas">
                   {f.alerta && <span className="insignia alerta" title="Ciclo vencido">Vencido</span>}
                   <span className={`insignia seg-${f.segmento}`}>{f.segmento}</span>
@@ -111,8 +153,9 @@ export default function Fichas({ datos, seleccion, setSeleccion, chatUrl, log })
               </button>
             </li>
           ))}
-          {!lista.length && <li className="vacio">Ningún cliente coincide. Cambia la búsqueda o el segmento.</li>}
+          {!lista.length && <li className="vacio">Ningún cliente coincide. Cambia la búsqueda o los filtros.</li>}
         </ul>
+        <Paginacion total={lista.length} pagina={L.pagina} paginas={L.paginas} setPagina={L.setPagina} porPagina={L.porPagina} etiqueta="clientes" />
       </aside>
 
       {!movil && ficha && <article className="ficha">{detalle}</article>}
