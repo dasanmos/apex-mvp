@@ -332,14 +332,15 @@ function construirPanel({ limpias, fichas, corte, trmPorDia, trmEn, base, client
     const d = new Date(Date.UTC(fc.getUTCFullYear(), fc.getUTCMonth() - i, 1));
     meses.push(d.toISOString().slice(0, 7));
   }
-  const acum = new Map(meses.map((m) => [m, { mes: m, ingreso_cop: 0, compras: 0, clientes: new Set() }]));
+  // «compras» = días con compra por cliente (igual que en las fichas), no líneas de venta.
+  const acum = new Map(meses.map((m) => [m, { mes: m, ingreso_cop: 0, compras: new Set(), clientes: new Set() }]));
   const porProducto = new Map();
   for (const v of limpias) {
     if (v.dia > corte) continue;
     const a = acum.get(mesDe(v.dia));
     if (!a) continue;
     a.ingreso_cop += v.valorCop;
-    a.compras += 1;
+    a.compras.add(`${v.id}|${v.dia}`);
     a.clientes.add(v.id);
     const q = porProducto.get(v.producto) ?? { producto: v.producto, ingreso_cop: 0, compras: 0 };
     q.ingreso_cop += v.valorCop;
@@ -348,7 +349,7 @@ function construirPanel({ limpias, fichas, corte, trmPorDia, trmEn, base, client
   }
   const mensual = meses.map((m) => {
     const a = acum.get(m);
-    return { mes: m, ingreso_cop: Math.round(a.ingreso_cop), compras: a.compras, clientes: a.clientes.size };
+    return { mes: m, ingreso_cop: Math.round(a.ingreso_cop), compras: a.compras.size, clientes: a.clientes.size };
   });
   const ultimo = mensual[mensual.length - 1];
   const previo = mensual[mensual.length - 2];
