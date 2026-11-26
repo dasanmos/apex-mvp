@@ -43,7 +43,7 @@ export default function Panel({ datos, irAAlertas, verFicha }) {
   const pctCiclo = kpis.con_ciclo ? Math.round((resumen.alertas / kpis.con_ciclo) * 100) : 0;
   const mejor = [...mensual].sort((a, b) => b.ingreso_cop - a.ingreso_cop)[0];
 
-  const lista = vencimientos.filter((v) => (filtro === "vencidos" ? v.dias < 0 : filtro === "30" ? v.dias >= 0 && v.dias <= 30 : v.dias >= 0));
+  const lista = vencimientos.filter((v) => (filtro === "vencidos" ? v.dias < 0 && v.dias >= -30 : filtro === "30" ? v.dias >= 0 && v.dias <= 30 : v.dias >= 0 && v.dias <= 90));
   const maxProd = Math.max(...panel.top_productos.map((p) => p.ingreso_cop), 1);
   const maxCli = Math.max(...panel.top_clientes.map((c) => c.total_cop), 1);
 
@@ -184,7 +184,7 @@ export default function Panel({ datos, irAAlertas, verFicha }) {
             {FILTROS.map(([k, t]) => (
               <button key={k} className={filtro === k ? "activa" : ""} aria-pressed={filtro === k} onClick={() => setFiltro(k)}>
                 {t}
-                <b>{k === "vencidos" ? kpis.vencidos_recientes : vencimientos.filter((v) => (k === "30" ? v.dias >= 0 && v.dias <= 30 : v.dias >= 0)).length}</b>
+                <b>{k === "vencidos" ? kpis.vencidos_recientes : vencimientos.filter((v) => (k === "30" ? v.dias >= 0 && v.dias <= 30 : v.dias >= 0 && v.dias <= 90)).length}</b>
               </button>
             ))}
           </div>
