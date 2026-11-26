@@ -252,6 +252,8 @@ export function construirDatos(tablas, opciones = {}) {
   }
   fichas.sort((a, b) => a.id.localeCompare(b.id));
 
+  const panel = construirPanel({ limpias, fichas, corte, trmPorDia, trmEn, base: tablas.base_instalada ?? [], clientes, productos });
+
   return {
     generado: aIso(corte),
     datos: "cargados desde archivos (procesados en el navegador)",
@@ -267,6 +269,84 @@ export function construirDatos(tablas, opciones = {}) {
       base_instalada: fichas.filter((f) => f.base_instalada).length,
     },
     calidad,
+    panel,
     clientes: fichas,
+  };
+}
+
+// ---------- Datos del panel (dashboard): series mensuales, TRM, vencimientos y rankings ----------
+function construirPanel({ limpias, fichas, corte, trmPorDia, trmEn, base, clientes, productos }) {
+  const mesDe = (dia) => aIso(dia).slice(0, 7);
+  const fc = new Date(corte * MS_DIA);
+  const meses = [];
+  for (let i = 11; i >= 0; i--) {
+    const d = new Date(Date.UTC(fc.getUTCFullYear(), fc.getUTCMonth() - i, 1));
+    meses.push(d.toISOString().slice(0, 7));
+  }
+  const acum = new Map(meses.map((m) => [m, { mes: m, ingreso_cop: 0, compras: 0, clientes: new Set() }]));
+  const porProducto = new Map();
+  for (const v of limpias) {
+    if (v.dia > corte) continue;
+    const a = acum.get(mesDe(v.dia));
+    if (!a) continue;
+    a.ingreso_cop += v.valorCop;
+    a.compras += 1;
+    a.clientes.add(v.id);
+    const q = porProducto.get(v.producto) ?? { producto: v.producto, ingreso_cop: 0, compras: 0 };
+    q.ingreso_cop += v.valorCop;
+    q.compras += 1;
+    porProducto.set(v.producto, q);
+  }
+  const mensual = meses.map((m) => {
+    const a = acum.get(m);
+    return { mes: m, ingreso_cop: Math.round(a.ingreso_cop), compras: a.compras, clientes: a.clientes.size };
+  });
+  const ultimo = mensual[mensual.length - 1];
+  const previo = mensual[mensual.length - 2];
+
+  // TRM: últimos 90 días hasta el corte.
+  const dias = [...trmPorDia.keys()].filter((d) => d <= corte && d > corte - 90).sort((a, b) => a - b);
+  const trm = dias.map((d) => ({ fecha: aIso(d), valor: trmPorDia.get(d) }));
+  const trmActual = trmEn(corte);
+  const trmAntes = trmEn(corte - 30);
+
+  // Servicios o licencias de la base instalada que vencen pronto (o vencieron hace poco).
+  const vencimientos = [];
+  for (const b of base) {
+    const ini = aDia(b.fecha_inicio);
+    const fin = b.fecha_fin ? aDia(b.fecha_fin) : null;
+    const id = String(b.cliente_id ?? "").trim();
+    if (ini == null || fin == null || ini > corte || !clientes.has(id)) continue;
+    const dias = fin - corte;
+    if (dias < -30 || dias > 90) continue;
+    vencimientos.push({
+      cliente_id: id,
+      nombre: clientes.get(id),
+      producto: productos.get(String(b.producto_id ?? "").trim()) ?? (b.producto_id || "Servicio"),
+      unidades: numero(b.unidades) ?? 1,
+      fecha_fin: aIso(fin),
+      dias,
+    });
+  }
+  vencimientos.sort((a, b) => a.dias - b.dias);
+
+  return {
+    mensual,
+    kpis: {
+      compras_12m: mensual.reduce((s, m) => s + m.compras, 0),
+      ingreso_12m: mensual.reduce((s, m) => s + m.ingreso_cop, 0),
+      ingreso_mes: ultimo.ingreso_cop,
+      mes: ultimo.mes,
+      var_ingreso_pct: previo.ingreso_cop ? ((ultimo.ingreso_cop - previo.ingreso_cop) / previo.ingreso_cop) * 100 : null,
+      con_ciclo: fichas.filter((f) => f.ciclo_dias != null).length,
+      trm_actual: trmActual,
+      trm_var_30d_pct: trmActual && trmAntes ? ((trmActual - trmAntes) / trmAntes) * 100 : null,
+      vencen_30: vencimientos.filter((v) => v.dias >= 0 && v.dias <= 30).length,
+      vencidos_recientes: vencimientos.filter((v) => v.dias < 0).length,
+    },
+    trm,
+    vencimientos,
+    top_clientes: [...fichas].sort((a, b) => b.total_cop - a.total_cop).slice(0, 5).map((f) => ({ id: f.id, nombre: f.nombre, total_cop: f.total_cop })),
+    top_productos: [...porProducto.values()].sort((a, b) => b.ingreso_cop - a.ingreso_cop).slice(0, 5).map((q) => ({ ...q, ingreso_cop: Math.round(q.ingreso_cop) })),
   };
 }
