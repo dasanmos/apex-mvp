@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import Registro from "./components/Registro.jsx";
+import Panel from "./components/Panel.jsx";
 import Resumen from "./components/Resumen.jsx";
+import { useTema } from "./tema.js";
 import Fichas from "./components/Fichas.jsx";
 import Alertas from "./components/Alertas.jsx";
 import Calidad from "./components/Calidad.jsx";
@@ -10,6 +12,7 @@ import Usuarios from "./components/Usuarios.jsx";
 import { useSesion, puede } from "./auth/Sesion.jsx";
 
 const VISTAS = [
+  ["panel", "Panel"],
   ["resumen", "Resumen"],
   ["fichas", "Fichas"],
   ["alertas", "Alertas"],
@@ -19,9 +22,10 @@ const VISTAS = [
 
 export default function App() {
   const { rol, perfil, cerrarSesion, conLogin } = useSesion();
+  const [tema, alternarTema] = useTema();
   const [datos, setDatos] = useState(null);
   const [error, setError] = useState("");
-  const [vista, setVista] = useState("resumen");
+  const [vista, setVista] = useState("panel");
   const [seleccion, setSeleccion] = useState(null);
   const [config, setConfig] = useState({ chatUrl: "" });
   const [logs, setLogs] = useState([]);
@@ -54,7 +58,7 @@ export default function App() {
       setDetectadas(r.detectadas);
       setError("");
       setSeleccion(null);
-      setVista("resumen");
+      setVista("panel");
     } catch (err) {
       setError(err.message);
       log("error", `Carga cancelada: ${err.message}`);
@@ -86,6 +90,13 @@ export default function App() {
             ))}
           </nav>
           <div className="acciones">
+            <button className="tema-boton" onClick={alternarTema} aria-pressed={tema === "dark"} aria-label={tema === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <g className="sol"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></g>
+                <path className="luna" d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" />
+              </svg>
+              <span>{tema === "dark" ? "Claro" : "Oscuro"}</span>
+            </button>
             {puede(rol, "cargarArchivos") && (
               <label className="boton secundario">
                 Cargar archivos (CSV, Excel o JSON)
@@ -102,7 +113,7 @@ export default function App() {
       </header>
 
       <div className="app">
-        <main>
+        <main key={vista} className="vista">
           {detectadas.length > 0 && (
             <details className="detectadas">
               <summary>Archivos leídos ({detectadas.length}) · procesados en su navegador, no se envían a ningún servidor</summary>
@@ -128,6 +139,7 @@ export default function App() {
               )}
             </section>
           )}
+          {datos && vista === "panel" && <Panel datos={datos} irAAlertas={() => setVista("alertas")} verFicha={verFicha} />}
           {datos && vista === "resumen" && <Resumen datos={datos} irAAlertas={() => setVista("alertas")} />}
           {datos && vista === "fichas" && <Fichas datos={datos} seleccion={seleccion} setSeleccion={setSeleccion} chatUrl={config.chatUrl} log={log} />}
           {datos && vista === "alertas" && <Alertas datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} />}
