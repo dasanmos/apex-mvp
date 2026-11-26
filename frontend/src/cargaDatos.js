@@ -318,7 +318,7 @@ function construirPanel({ limpias, fichas, corte, trmPorDia, trmEn, base, client
     const id = String(b.cliente_id ?? "").trim();
     if (ini == null || fin == null || ini > corte || !clientes.has(id)) continue;
     const dias = fin - corte;
-    if (dias < -30 || dias > 90) continue;
+    if (dias < -365 || dias > 365) continue;
     vencimientos.push({
       cliente_id: id,
       nombre: clientes.get(id),
@@ -342,7 +342,7 @@ function construirPanel({ limpias, fichas, corte, trmPorDia, trmEn, base, client
       trm_actual: trmActual,
       trm_var_30d_pct: trmActual && trmAntes ? ((trmActual - trmAntes) / trmAntes) * 100 : null,
       vencen_30: vencimientos.filter((v) => v.dias >= 0 && v.dias <= 30).length,
-      vencidos_recientes: vencimientos.filter((v) => v.dias < 0).length,
+      vencidos_recientes: vencimientos.filter((v) => v.dias < 0 && v.dias >= -30).length,
     },
     trm,
     vencimientos,
