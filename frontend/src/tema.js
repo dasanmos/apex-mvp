@@ -1,33 +1,24 @@
 import { useCallback, useEffect, useState } from "react";
 
 // Tema claro/oscuro. Se aplica en <html data-theme="...">; el script de index.html lo pone antes de pintar para evitar parpadeos.
+// El modo claro es el predeterminado: solo se usa el oscuro si la persona lo eligió con el botón.
 const LLAVE = "tema-ficha360";
 const leer = () => {
   try {
     const g = localStorage.getItem(LLAVE);
     if (g === "light" || g === "dark") return g;
   } catch {
-    /* sin almacenamiento: se usa la preferencia del sistema */
+    /* sin almacenamiento: se usa el modo claro */
   }
   return null;
 };
-const delSistema = () => (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
 export function useTema() {
-  const [tema, setTema] = useState(() => leer() ?? delSistema());
+  const [tema, setTema] = useState(() => leer() ?? "light");
 
   useEffect(() => {
     document.documentElement.dataset.theme = tema;
   }, [tema]);
-
-  // Si la persona no eligió un tema, sigue los cambios del sistema.
-  useEffect(() => {
-    const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
-    if (!mq) return;
-    const alCambiar = () => leer() ?? setTema(mq.matches ? "dark" : "light");
-    mq.addEventListener("change", alCambiar);
-    return () => mq.removeEventListener("change", alCambiar);
-  }, []);
 
   const alternar = useCallback(() => {
     setTema((t) => {
