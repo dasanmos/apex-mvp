@@ -11,6 +11,7 @@ export const PUEDE = {
   exportar: ["admin", "analista"],
   administrarUsuarios: ["admin"],
   seguimiento: ["admin", "analista"],
+  presentar: ["admin"], // modo presentación (demo): solo administradores
 };
 export const puede = (rol, accion) => PUEDE[accion]?.includes(rol) ?? false;
 

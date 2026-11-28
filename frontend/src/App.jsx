@@ -295,6 +295,7 @@ export default function App() {
     [pasosPres, ir]
   );
   const presentar = async () => {
+    if (!puede(rol, "presentar")) return avisar("aviso", "El modo presentación es solo para administradores");
     if (!datos) {
       if (!puedeCargar) return avisar("aviso", "Pide a un analista que cargue datos para presentar");
       await cargarEjemplo();
@@ -304,6 +305,19 @@ export default function App() {
     }
     irPaso(0);
   };
+
+  // La tecla «iniciar» de los pasadores envía F5 (o Mayús+F5): en vez de recargar la página, abre el modo presentación (solo administradores).
+  const presentarRef = useRef(null);
+  presentarRef.current = { presentar, activo: pres !== null, admin: puede(rol, "presentar") };
+  useEffect(() => {
+    const f = (e) => {
+      if (e.key !== "F5" || e.ctrlKey || e.metaKey || !presentarRef.current.admin) return;
+      e.preventDefault();
+      if (!presentarRef.current.activo) presentarRef.current.presentar();
+    };
+    window.addEventListener("keydown", f);
+    return () => window.removeEventListener("keydown", f);
+  }, []);
 
   const verFicha = (id) => {
     setSeleccion(id);
@@ -358,8 +372,8 @@ export default function App() {
                 <i className="led" /> Corte {fecha(datos.generado)}
               </span>
             )}
-            {(datos || puedeCargar) && pres === null && (
-              <button className="boton secundario" onClick={presentar} disabled={cargando} title="Recorre la app solo, para la demo">
+            {puede(rol, "presentar") && (datos || puedeCargar) && pres === null && (
+              <button className="boton secundario" onClick={presentar} disabled={cargando} title="Modo presentación (se controla con el pasador). Atajo: F5">
                 <Icono nombre="presentar" tam={16} /> <span className="ocultar-movil">Presentar</span>
               </button>
             )}
@@ -445,7 +459,7 @@ export default function App() {
         ))}
       </div>
       <Contactar seg={seg} destino={destino} cerrar={() => setDestino(null)} sinFondo={pres !== null} avisar={avisar} />
-      {pres !== null && datos && <Presentacion pasos={pasosPres} paso={pres} setPaso={irPaso} salir={salirPres} />}
+      {pres !== null && datos && puede(rol, "presentar") && <Presentacion pasos={pasosPres} paso={pres} setPaso={irPaso} salir={salirPres} />}
       {datos && <Buscador abierto={buscando} cerrar={() => setBuscando(false)} clientes={datos.clientes} elegir={verFicha} />}
     </div>
   );

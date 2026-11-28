@@ -24,7 +24,12 @@ export default function Contactar({ destino, cerrar, sinFondo = false, avisar, s
   useEffect(() => {
     const el = d.current;
     if (!el) return;
-    if (destino && !el.open) sinFondo ? el.show() : el.showModal();
+    if (destino && !el.open) {
+      if (sinFondo) {
+        el.show();
+        document.activeElement?.blur?.(); // en presentación el foco no debe quedar en la ventana: el pasador sigue mandando
+      } else el.showModal();
+    }
     if (!destino && el.open) el.close();
   }, [destino, sinFondo]);
 
