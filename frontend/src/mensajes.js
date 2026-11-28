@@ -24,7 +24,7 @@ export function redactar(tipo, cliente, venc, firma) {
   }
   if (tipo === "recompra") {
     const ciclo = cliente.ciclo_dias != null ? `habitualmente nos compra cada ${Math.round(cliente.ciclo_dias)} días` : "solemos acompañarlo con sus compras";
-    return `${saludo}\n\nRevisando su historial, vimos que su última compra fue el ${fecha(cliente.ultima_compra)} y ${ciclo}. Queremos asegurarnos de que tenga todo lo que necesita.\n\n¿Le preparamos una cotización o le ayudamos con algo en particular?\n\n${cierre}`;
+    return `${saludo}\n\nRevisando su historial, vimos que su última compra fue el ${fecha(cliente.ultima_compra)} y ${ciclo}. Queremos asegurarnos de que tenga todo lo que necesita.\n\n${cliente.producto_sugerido ? `Por lo que más nos ha comprado, podemos prepararle una cotización de ${cliente.producto_sugerido}. ¿Le parece?` : "¿Le preparamos una cotización o le ayudamos con algo en particular?"}\n\n${cierre}`;
   }
   return `${saludo}\n\nQueríamos saludarlo y saber cómo les ha ido con nuestros servicios. Si necesitan apoyo, una cotización o ajustar algo, con gusto los acompañamos.\n\n${cierre}`;
 }

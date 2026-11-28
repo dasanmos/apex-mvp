@@ -12,7 +12,7 @@ const leerFirma = () => {
 
 // Ventana con el mensaje listo para contactar al cliente: editable, con copiar, WhatsApp y correo.
 // `sinFondo` (modo presentación) la abre sin bloquear el resto de la pantalla.
-export default function Contactar({ destino, cerrar, sinFondo = false, avisar }) {
+export default function Contactar({ destino, cerrar, sinFondo = false, avisar, seg }) {
   const d = useRef(null);
   const [tipo, setTipo] = useState("recompra");
   const [firma, setFirma] = useState(leerFirma);
@@ -87,6 +87,11 @@ export default function Contactar({ destino, cerrar, sinFondo = false, avisar })
           <div className="acciones-contactar">
             <button className="boton" onClick={copiar}>Copiar mensaje</button>
             <a className="boton secundario" href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            {seg?.puede && (
+              <button className="boton secundario" onClick={() => (seg.guardar(cliente.id, { estado: "contactado" }), avisar?.("ok", "Marcado como contactado"))} disabled={seg.mapa[cliente.id]?.estado === "contactado"}>
+                {seg.mapa[cliente.id]?.estado === "contactado" ? "✓ Contactado" : "Marcar contactado"}
+              </button>
+            )}
             <a className="boton secundario" href={`mailto:?subject=${encodeURIComponent(asuntoDe(tipo, cliente))}&body=${encodeURIComponent(texto)}`}>Correo</a>
           </div>
           <p className="suave">Es un borrador: revísalo antes de enviarlo. No se envía nada desde la app.</p>

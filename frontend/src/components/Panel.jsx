@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Anillo, Area, Num, Tendencias, millones } from "./Graficos.jsx";
+import Pronostico from "./Pronostico.jsx";
 import { cop, fecha, SEGMENTOS } from "../utils.js";
 
 const pct = (n) => `${n > 0 ? "+" : ""}${n.toLocaleString("es-CO", { maximumFractionDigits: 1 })} %`;
@@ -152,6 +153,12 @@ export default function Panel({ datos, irAAlertas, verFicha }) {
           <Tendencias datos={mensual} />
         </section>
       </div>
+
+      <section className="tarjeta" style={{ "--i": 7 }}>
+        <h3>Pronóstico de ventas</h3>
+        <p className="kpi-sub">Qué podría vender el negocio en los próximos 3 meses si sigue la tendencia</p>
+        <Pronostico mensual={mensual} generado={datos.generado} />
+      </section>
 
       <div className="fila dos">
         <section className="tarjeta" style={{ "--i": 8 }}>

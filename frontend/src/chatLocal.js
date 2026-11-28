@@ -5,6 +5,8 @@ export const SUGERENCIAS = [
   "¿Qué ha comprado?",
   "¿Cuándo tocaba la siguiente compra?",
   "¿Cuánto ha comprado en total?",
+  "¿Qué le ofrezco?",
+  "¿Qué tan prioritario es?",
 ];
 
 const sumarDias = (iso, dias) => {
@@ -25,6 +27,20 @@ export function respuestaLocal(f, pregunta) {
       return `${f.nombre} no tiene alerta: lleva ${f.dias_sin_compra} días sin comprar y su ciclo habitual es de ${ciclo} días.`;
     return `${f.nombre} suele comprar cada ${ciclo} días y lleva ${f.dias_sin_compra} sin hacerlo, o sea ${f.dias_retraso} días de retraso. Conviene contactarlo.`;
   }
+  if (tiene("ofrezco", "ofrecer", "sugier", "recomien", "recompra", "qué le vendo", "que le vendo")) {
+    if (!f.producto_sugerido) return "Todavía no hay historial suficiente para sugerir un producto.";
+    const cuando = f.proxima_compra ? ` Por su ciclo, le tocaría volver a comprar hacia el ${fecha(f.proxima_compra)}.` : "";
+    return `Lo más natural es ofrecerle ${f.producto_sugerido}: es lo que más ha comprado (${f.producto_veces} de ${f.producto_de} compras).${cuando}`;
+  }
+  if (tiene("prioridad", "prioritari", "urgente", "primero")) {
+    if (f.prioridad == null) return "Esta ficha no trae puntaje de prioridad.";
+    const por = f.motivos?.length ? ` Motivos: ${f.motivos.join("; ")}.` : "";
+    return `${f.nombre} tiene prioridad ${f.nivel} (${f.prioridad} de 100).${por}`;
+  }
+  if (tiene("vence", "licencia", "servicio", "renov")) {
+    const v = f.venc_proximo;
+    return v ? `Su servicio ${v.producto} ${v.dias < 0 ? `venció hace ${-v.dias} días` : `vence en ${v.dias} días`} (${fecha(v.fecha_fin)}). Conviene escribirle con el mensaje de vencimiento.` : "No hay servicios por vencer en los próximos 90 días para este cliente.";
+  }
   if (tiene("siguiente", "cuándo", "cuando", "próxima", "proxima", "tocaba")) {
     if (ciclo == null) return "Con una sola compra no se puede estimar la siguiente.";
     return `Por su ciclo de ${ciclo} días, la siguiente compra tocaba hacia el ${fecha(sumarDias(f.ultima_compra, ciclo))}.`;
@@ -43,5 +59,5 @@ export function respuestaLocal(f, pregunta) {
   if (tiene("segmento", "frío", "frio", "frecuente", "ocasional", "base")) {
     return `${f.nombre} está en el segmento ${f.segmento}${f.base_instalada ? " y es parte de la base instalada" : ""}. Tuvo ${f.compras_12m} compras en los últimos 12 meses.`;
   }
-  return "Puedo responder sobre alertas, compras, totales, segmento, ciclo y TRM de este cliente. Prueba con una de las sugerencias.";
+  return "Puedo responder sobre alertas, compras, totales, segmento, ciclo, TRM, prioridad, vencimientos y qué ofrecerle a este cliente. Prueba con una de las sugerencias.";
 }

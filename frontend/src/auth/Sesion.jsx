@@ -10,6 +10,7 @@ export const PUEDE = {
   cargarArchivos: ["admin", "analista"],
   exportar: ["admin", "analista"],
   administrarUsuarios: ["admin"],
+  seguimiento: ["admin", "analista"],
 };
 export const puede = (rol, accion) => PUEDE[accion]?.includes(rol) ?? false;
 

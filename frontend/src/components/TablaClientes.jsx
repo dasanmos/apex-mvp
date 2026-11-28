@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import Paginacion from "./Paginacion.jsx";
 import Estrella from "./Estrella.jsx";
+import EstadoSeguimiento from "./EstadoSeguimiento.jsx";
+import { ESTADOS } from "../hooks/useSeguimiento.js";
 import { useLista } from "../hooks/useLista.js";
 import { cop, fecha, descargarCSV, SEGMENTOS } from "../utils.js";
 import { ETIQUETA_NIVEL } from "../prioridad.js";
@@ -16,6 +18,7 @@ const COMPARADORES = {
   dias_retraso: num("dias_retraso"),
   compras_12m: num("compras_12m"),
   total_cop: num("total_cop"),
+  proxima_compra: (a, b) => (a.proxima_compra ?? "9999").localeCompare(b.proxima_compra ?? "9999"),
 };
 const COLUMNAS = [
   ["nombre", "Cliente", false],
@@ -27,13 +30,15 @@ const COLUMNAS = [
   ["dias_retraso", "Retraso", true],
   ["compras_12m", "Compras 12 m", true],
   ["total_cop", "Total comprado", true],
+  ["proxima_compra", "Próxima compra", false],
 ];
 
 // Tabla de clientes con buscador, filtros, orden por columna y paginación. Sirve para «Clientes» (todos) y «Alertas» (solo ciclo vencido).
-export default function TablaClientes({ datos, verFicha, contactar, puedeExportar = true, soloAlertas = false, favs, alternarFav }) {
+export default function TablaClientes({ datos, verFicha, contactar, seg, puedeExportar = true, soloAlertas = false, favs, alternarFav }) {
   const [segmento, setSegmento] = useState("Todos");
   const [estado, setEstado] = useState("Todos");
   const [minRetraso, setMinRetraso] = useState(0);
+  const [gestion, setGestion] = useState("Todos");
 
   const base = useMemo(() => (soloAlertas ? datos.clientes.filter((c) => c.alerta) : datos.clientes), [datos, soloAlertas]);
   const filtrar = useMemo(
@@ -45,20 +50,22 @@ export default function TablaClientes({ datos, verFicha, contactar, puedeExporta
         (estado === "base" && c.base_instalada) ||
         (estado === "fav" && favs?.has(c.id))) &&
       c.dias_retraso >= minRetraso &&
+      (gestion === "Todos" || (seg?.mapa[c.id]?.estado ?? "pendiente") === gestion) &&
       (!t || (c.nombre + " " + c.id).toLowerCase().includes(t)),
-    [segmento, estado, minRetraso, favs]
+    [segmento, estado, minRetraso, favs, gestion, seg?.mapa]
   );
   const L = useLista(base, {
     filtrar,
     comparadores: COMPARADORES,
     ordenInicial: soloAlertas ? { clave: "prioridad", dir: -1 } : { clave: "nombre", dir: 1 },
   });
-  const hayFiltros = L.q || segmento !== "Todos" || estado !== "Todos" || minRetraso > 0;
+  const hayFiltros = L.q || segmento !== "Todos" || estado !== "Todos" || minRetraso > 0 || gestion !== "Todos";
   const limpiar = () => {
     L.setQ("");
     setSegmento("Todos");
     setEstado("Todos");
     setMinRetraso(0);
+    setGestion("Todos");
   };
 
   const exportar = () =>
@@ -76,6 +83,9 @@ export default function TablaClientes({ datos, verFicha, contactar, puedeExporta
         dias_de_retraso: f.dias_retraso,
         compras_12m: f.compras_12m,
         total_comprado_cop: f.total_cop,
+        proxima_compra: f.proxima_compra ?? "",
+        producto_sugerido: f.producto_sugerido ?? "",
+        seguimiento: seg?.mapa[f.id]?.estado ?? "pendiente",
       }))
     );
 
@@ -126,6 +136,15 @@ export default function TablaClientes({ datos, verFicha, contactar, puedeExporta
             ))}
           </select>
         </label>
+        <label className="campo">
+          Seguimiento
+          <select value={gestion} onChange={(e) => setGestion(e.target.value)}>
+            <option value="Todos">Todos</option>
+            {ESTADOS.map(([k, tx]) => (
+              <option key={k} value={k}>{tx}</option>
+            ))}
+          </select>
+        </label>
         {hayFiltros && <button className="boton secundario limpiar" onClick={limpiar}>Limpiar filtros</button>}
       </div>
 
@@ -146,6 +165,7 @@ export default function TablaClientes({ datos, verFicha, contactar, puedeExporta
                     </button>
                   </th>
                 ))}
+                <th>Seguimiento</th>
                 <th aria-label="Acciones" />
               </tr>
             </thead>
@@ -162,6 +182,8 @@ export default function TablaClientes({ datos, verFicha, contactar, puedeExporta
                   <td className={`num ${f.alerta ? "retraso-celda" : ""}`}>{f.alerta ? `${f.dias_retraso} días` : "—"}</td>
                   <td className="num">{f.compras_12m}</td>
                   <td className="num">{cop(f.total_cop)}</td>
+                  <td title={f.producto_sugerido ? `Producto sugerido: ${f.producto_sugerido}` : undefined}>{f.proxima_compra ? fecha(f.proxima_compra) : "n/d"}</td>
+                  <td><EstadoSeguimiento valor={seg?.mapa[f.id]?.estado} nombre={f.nombre} deshabilitado={!seg?.puede} cambiar={(e) => seg.guardar(f.id, { estado: e })} /></td>
                   <td><button className="boton secundario mini" onClick={() => contactar?.(f)}>Contactar</button></td>
                 </tr>
               ))}
