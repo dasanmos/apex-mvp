@@ -84,3 +84,13 @@ export const eliminarPerfil = (uid) => deleteDoc(doc(db(), "usuarios", uid));
 
 // Envía el correo de Firebase para que la persona elija una contraseña nueva.
 export const restablecerClave = (correo) => sendPasswordResetEmail(auth(), correo);
+
+// Seguimiento de alertas: un documento por cliente en seguimiento/{id} con { estado, nota, por, actualizado }.
+export const escucharSeguimiento = (cb, alError) =>
+  onSnapshot(
+    collection(db(), "seguimiento"),
+    (snap) => cb(Object.fromEntries(snap.docs.map((d) => [decodeURIComponent(d.id), d.data()]))),
+    alError
+  );
+export const guardarSeguimientoNube = (id, datos) =>
+  setDoc(doc(db(), "seguimiento", encodeURIComponent(id)), { ...datos, actualizado: serverTimestamp() }, { merge: true });

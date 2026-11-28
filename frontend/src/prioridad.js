@@ -8,6 +8,24 @@ export const PESOS = { retraso: 40, valor: 25, vencimiento: 25, segmento: { Frec
 export const nivelDe = (p) => (p >= 70 ? "alta" : p >= 40 ? "media" : "baja");
 export const ETIQUETA_NIVEL = { alta: "Alta", media: "Media", baja: "Baja" };
 
+const sumarDias = (iso, dias) => {
+  const d = new Date(iso + "T12:00:00");
+  d.setDate(d.getDate() + Math.round(dias));
+  return d.toISOString().slice(0, 10);
+};
+
+// Producto que más compra el cliente (empata por el más reciente) y cuándo le tocaría volver a comprar.
+export function sugerirRecompra(c) {
+  const proxima = c.ciclo_dias != null ? sumarDias(c.ultima_compra, c.ciclo_dias) : null;
+  const cuenta = new Map();
+  c.compras.forEach((x, i) => {
+    const e = cuenta.get(x.producto) ?? { n: 0, ultima: -1 };
+    cuenta.set(x.producto, { n: e.n + 1, ultima: i });
+  });
+  const [producto, e] = [...cuenta.entries()].sort((a, b) => b[1].n - a[1].n || b[1].ultima - a[1].ultima)[0] ?? [null, null];
+  return { proxima_compra: proxima, producto_sugerido: producto, producto_veces: e?.n ?? 0, producto_de: c.compras.length };
+}
+
 export function enriquecer(datos) {
   if (!datos?.clientes) return datos;
   // Vencimiento más urgente por cliente: de hace 60 días a 90 días hacia adelante.
@@ -48,7 +66,7 @@ export function enriquecer(datos) {
     p += PESOS.segmento[c.segmento] ?? 0;
     const prioridad = Math.max(0, Math.min(100, Math.round(p)));
     if (prioridad >= 70) altas++;
-    return { ...c, prioridad, nivel: nivelDe(prioridad), motivos, venc_proximo: v };
+    return { ...c, ...sugerirRecompra(c), prioridad, nivel: nivelDe(prioridad), motivos, venc_proximo: v };
   });
   return { ...datos, clientes, resumen: { ...datos.resumen, prioridad_alta: altas } };
 }

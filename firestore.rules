@@ -8,6 +8,20 @@ service cloud.firestore {
         && perfil().rol == 'admin' && perfil().activo == true;
     }
 
+    function activo() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid))
+        && perfil().activo == true;
+    }
+    function editaSeguimiento() { return activo() && perfil().rol in ['admin', 'analista']; }
+
+    // Seguimiento de alertas: lo lee cualquier persona activa; lo escriben administradores y analistas.
+    match /seguimiento/{clienteId} {
+      allow read: if activo();
+      allow create, update: if editaSeguimiento();
+      allow delete: if esAdmin();
+    }
+
     match /usuarios/{uid} {
       // Cada persona lee solo su perfil; el administrador lee y escribe todos.
       allow get: if request.auth != null && request.auth.uid == uid;

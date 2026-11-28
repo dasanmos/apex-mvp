@@ -34,7 +34,9 @@ datos sintéticos  une por     ficha 360°, segmentos,   fichas, alertas,   la c
 | Clientes | **Clientes**, **Fichas 360°**, **Alertas**, **Vencimientos** | Búsqueda, filtros, orden, favoritos, línea de compras, chat de la ficha y exportación a CSV. |
 | General | **Informe Gerencia** | Hoja única (Carta) con indicadores, clientes a contactar y vencimientos; se guarda como PDF desde «Imprimir». |
 | Clientes | **Prioridad y Contactar** | Puntaje 0–100 por cliente (retraso, valor, vencimiento, tipo) y mensaje listo para copiar, WhatsApp o correo. |
-| General | **Presentar** | Modo presentación: recorre Panel, Alertas, Mensaje, Vencimientos, Ficha e Informe solo (Esc sale). |
+| General | **Presentar** | Modo presentación manual, sin tiempos: → avanza, ← vuelve, G muestra u oculta el guion, Esc sale. |
+| General | **Pronóstico** | En el Panel: proyección lineal de ventas a 3 meses con su rango de error (guía, a validar con la empresa). |
+| Clientes | **Recompra y seguimiento** | Próxima compra estimada y producto sugerido por cliente; estado y notas del equipo (se comparten por Firestore si se publica `firestore.rules`). |
 | Datos | **Calidad**, **Configuración**, **Registro**, **Usuarios** | Chequeo de calidad, umbrales editables con vista previa, bitácora de la sesión y roles (solo administradores). |
 
 - **Base de datos local:** lo cargado se guarda en **IndexedDB** del navegador y se restaura al abrir la app.
@@ -106,3 +108,11 @@ pregunta se corta a 500 caracteres y el contexto a 6000. Para borrar todo: `aws 
 - [ ] Tablero de márgenes con la TRM y reporte mensual (planificar).
 
 Bitácora del encuentro 2: [`docs/encuentro2.md`](docs/encuentro2.md). Detalle en [`docs/plan.md`](docs/plan.md). Supuestos y preguntas abiertas en [`docs/decisiones.md`](docs/decisiones.md).
+
+## Pruebas
+
+```bash
+cd frontend && npm test   # 16 pruebas: lectura de datos, ciclos y alertas, prioridad, mensajes y pronóstico
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) corre las pruebas y la compilación en cada push y pull request.

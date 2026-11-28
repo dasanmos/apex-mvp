@@ -4,6 +4,7 @@ import Chat from "./Chat.jsx";
 import useMovil from "../useMovil.js";
 import Paginacion from "./Paginacion.jsx";
 import Estrella from "./Estrella.jsx";
+import EstadoSeguimiento from "./EstadoSeguimiento.jsx";
 import { useLista } from "../hooks/useLista.js";
 import { SEGMENTOS, cop, usd, fecha, descargarCSV } from "../utils.js";
 
@@ -21,7 +22,7 @@ const ORDENES = [
   ["reciente", 1, "Compra más antigua"],
 ];
 
-export default function Fichas({ contactar, datos, seleccion, setSeleccion, chatUrl, log, favs, alternarFav }) {
+export default function Fichas({ seg, contactar, datos, seleccion, setSeleccion, chatUrl, log, favs, alternarFav }) {
   const [segmento, setSegmento] = useState("Todos");
   const [estado, setEstado] = useState("Todos");
   const movil = useMovil();
@@ -77,7 +78,23 @@ export default function Fichas({ contactar, datos, seleccion, setSeleccion, chat
         <div><dt>Ticket promedio</dt><dd>{cop(ficha.ticket_promedio_cop)}</dd></div>
         <div><dt>Última compra</dt><dd>{fecha(ficha.ultima_compra)}</dd></div>
         <div><dt>Ciclo habitual</dt><dd>{ficha.ciclo_dias != null ? `${Math.round(ficha.ciclo_dias)} días` : "n/d (una sola compra)"}</dd></div>
+        <div><dt>Próxima compra estimada</dt><dd>{ficha.proxima_compra ? fecha(ficha.proxima_compra) : "n/d"}</dd></div>
+        <div><dt>Producto sugerido</dt><dd>{ficha.producto_sugerido ? `${ficha.producto_sugerido} (${ficha.producto_veces} de ${ficha.producto_de} compras)` : "n/d"}</dd></div>
+        <div><dt>Prioridad</dt><dd><span className={`prio ${ficha.nivel}`}>{ficha.prioridad}</span></dd></div>
       </dl>
+
+      <section className="seguimiento-ficha" aria-label="Seguimiento de la alerta">
+        <div className="fila-titulo">
+          <h3>Seguimiento</h3>
+          <EstadoSeguimiento valor={seg?.mapa[ficha.id]?.estado} nombre={ficha.nombre} deshabilitado={!seg?.puede} cambiar={(e) => seg.guardar(ficha.id, { estado: e })} />
+        </div>
+        <label className="campo">
+          Nota del equipo
+          <textarea rows={2} key={ficha.id} defaultValue={seg?.mapa[ficha.id]?.nota ?? ""} disabled={!seg?.puede} placeholder="Ej.: Hablé con compras, piden cotización para el lunes" onBlur={(e) => e.target.value !== (seg?.mapa[ficha.id]?.nota ?? "") && seg.guardar(ficha.id, { nota: e.target.value })} />
+        </label>
+        {seg?.mapa[ficha.id]?.por && <p className="suave">Último cambio: {seg.mapa[ficha.id].por}{seg.mapa[ficha.id].fecha ? `, ${new Date(seg.mapa[ficha.id].fecha).toLocaleDateString("es-CO")}` : ""}</p>}
+        <p className="suave">{seg?.compartido ? "Compartido con el equipo." : "Guardado solo en este navegador."}</p>
+      </section>
 
       <LineaCompras ficha={ficha} hoy={datos.generado} />
 

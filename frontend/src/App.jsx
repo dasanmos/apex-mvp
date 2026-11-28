@@ -14,6 +14,7 @@ import TablaClientes from "./components/TablaClientes.jsx";
 import Vencimientos from "./components/Vencimientos.jsx";
 import Buscador from "./components/Buscador.jsx";
 import { useFavoritos } from "./hooks/useFavoritos.js";
+import { useSeguimiento } from "./hooks/useSeguimiento.js";
 import Contactar from "./components/Contactar.jsx";
 import Gerencia from "./components/Gerencia.jsx";
 import Presentacion from "./components/Presentacion.jsx";
@@ -84,6 +85,9 @@ export default function App() {
     setAvisos((a) => [...a.slice(-3), { id, tipo, texto }]);
     setTimeout(() => setAvisos((a) => a.filter((x) => x.id !== id)), 4200);
   }, []);
+
+  const segBase = useSeguimiento({ conLogin, nombre: perfil?.nombre || perfil?.correo, avisar });
+  const seg = useMemo(() => ({ ...segBase, puede: puede(rol, "seguimiento") }), [segBase, rol]);
 
   // ---------- Navegación con transiciones ----------
   // Cada cambio de vista pasa por la URL; así funcionan el botón «atrás» y los enlaces directos.
@@ -264,12 +268,14 @@ export default function App() {
   const pasosPres = useMemo(() => {
     const top = datos ? [...datos.clientes].sort((a, b) => b.prioridad - a.prioridad)[0] : null;
     return [
-      { vista: "panel", ms: 9000, titulo: "Panel", texto: "Todo el negocio en un vistazo: compras, ventas, TRM, recurrencias y tipos de cliente." },
-      { vista: "alertas", ms: 9000, titulo: "Alertas por prioridad", texto: "Cada cliente tiene un puntaje de 0 a 100: arriba está a quién contactar primero." },
-      { vista: "alertas", ms: 9000, titulo: "Mensaje listo", texto: "Con un clic sale el mensaje para el cliente, listo para copiar o enviar por WhatsApp o correo.", contactar: top },
-      { vista: "vencimientos", ms: 8000, titulo: "Vencimientos", texto: "Servicios y licencias por vencer, para hablarle al cliente antes de que se le venzan." },
-      { vista: "fichas", ms: 8000, titulo: "Ficha 360°", texto: "Lo que compró, cuándo y cuánto: el historial completo de cada cliente en un solo lugar.", ficha: top?.id },
-      { vista: "gerencia", ms: 8000, titulo: "Informe para Gerencia", texto: "Un resumen de una hoja con los indicadores y los clientes a contactar, listo para imprimir." },
+      { vista: "panel", titulo: "Panel", texto: "Todo el negocio en un vistazo: compras, ventas, TRM, recurrencias y tipos de cliente.", decir: "Este es el tablero: un análisis automático y cinco indicadores del último corte." },
+      { vista: "panel", scroll: ".pronostico", titulo: "Pronóstico de ventas", texto: "Proyección de los próximos 3 meses con su rango de error.", decir: "Además de mirar atrás, proyecta los próximos tres meses. Es una guía, la validamos con la empresa." },
+      { vista: "alertas", titulo: "Alertas por prioridad", texto: "Cada cliente tiene un puntaje de 0 a 100: arriba está a quién contactar primero.", decir: "Cada cliente tiene un puntaje de prioridad. Arriba están los que más necesitan atención hoy." },
+      { vista: "alertas", titulo: "Mensaje listo", texto: "Con un clic sale el mensaje para el cliente, listo para copiar o enviar por WhatsApp o correo.", decir: "Con un clic sale el mensaje listo, con el producto que suele comprar. Y queda marcado como contactado.", contactar: top },
+      { vista: "vencimientos", titulo: "Vencimientos", texto: "Servicios y licencias por vencer, para hablarle al cliente antes de que se le venzan.", decir: "Aquí se ve qué licencias vencen: pasamos de reaccionar a anticiparnos." },
+      { vista: "fichas", titulo: "Ficha 360°", texto: "Historial, próxima compra estimada, producto sugerido y seguimiento del equipo.", decir: "La ficha reúne lo que compró, qué ofrecerle y en qué va la gestión del equipo.", ficha: top?.id },
+      { vista: "calidad", titulo: "Calidad de datos", texto: "Qué filas se descartan, por qué y cómo corregirlas.", decir: "Antes de calcular, revisa los datos y explica cómo corregir lo que falla." },
+      { vista: "gerencia", titulo: "Informe para Gerencia", texto: "Un resumen de una hoja con los indicadores y los clientes a contactar, listo para imprimir.", decir: "Y para Gerencia, un resumen de una sola hoja en PDF." },
     ];
   }, [datos]);
   const salirPres = useCallback(() => {
@@ -284,6 +290,7 @@ export default function App() {
       if (p.ficha) setSeleccion(p.ficha);
       ir(p.vista);
       setDestino(p.contactar ? { cliente: p.contactar, venc: null } : null);
+      if (p.scroll) setTimeout(() => document.querySelector(p.scroll)?.scrollIntoView({ behavior: reducido() ? "auto" : "smooth", block: "center" }), 700);
     },
     [pasosPres, ir]
   );
@@ -318,7 +325,7 @@ export default function App() {
   const sinDatos = actual.necesita && !datos && !restaurando;
 
   return (
-    <div className={`shell ${plegado && !movil ? "plegado" : ""}`}>
+    <div className={`shell ${plegado && !movil ? "plegado" : ""} ${pres !== null ? "presentando" : ""}`}>
       <Menu
         grupos={grupos}
         vista={vista}
@@ -419,9 +426,9 @@ export default function App() {
           {datos && vista === "panel" && <Panel datos={datos} irAAlertas={() => ir("alertas")} verFicha={verFicha} />}
           {datos && vista === "gerencia" && <Gerencia datos={datos} verFicha={verFicha} contactar={contactar} />}
           {datos && vista === "resumen" && <Resumen datos={datos} irAAlertas={() => ir("alertas")} />}
-          {datos && vista === "fichas" && <Fichas contactar={contactar} datos={datos} seleccion={seleccion} setSeleccion={setSeleccion} chatUrl={config.chatUrl} log={log} favs={favs} alternarFav={alternarFav} />}
-          {datos && vista === "clientes" && <TablaClientes contactar={contactar} datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} favs={favs} alternarFav={alternarFav} />}
-          {datos && vista === "alertas" && <Alertas contactar={contactar} datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} favs={favs} alternarFav={alternarFav} />}
+          {datos && vista === "fichas" && <Fichas seg={seg} contactar={contactar} datos={datos} seleccion={seleccion} setSeleccion={setSeleccion} chatUrl={config.chatUrl} log={log} favs={favs} alternarFav={alternarFav} />}
+          {datos && vista === "clientes" && <TablaClientes seg={seg} contactar={contactar} datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} favs={favs} alternarFav={alternarFav} />}
+          {datos && vista === "alertas" && <Alertas seg={seg} contactar={contactar} datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} favs={favs} alternarFav={alternarFav} />}
           {datos && vista === "vencimientos" && <Vencimientos contactar={contactar} datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} />}
           {datos && vista === "calidad" && <Calidad calidad={datos.calidad} />}
           {vista === "configuracion" && <Configuracion parametros={parametros} tablas={tablas} aplicar={aplicarParametros} puedeEditar={puedeCargar} />}
@@ -437,7 +444,7 @@ export default function App() {
           </p>
         ))}
       </div>
-      <Contactar destino={destino} cerrar={() => setDestino(null)} sinFondo={pres !== null} avisar={avisar} />
+      <Contactar seg={seg} destino={destino} cerrar={() => setDestino(null)} sinFondo={pres !== null} avisar={avisar} />
       {pres !== null && datos && <Presentacion pasos={pasosPres} paso={pres} setPaso={irPaso} salir={salirPres} />}
       {datos && <Buscador abierto={buscando} cerrar={() => setBuscando(false)} clientes={datos.clientes} elegir={verFicha} />}
     </div>
