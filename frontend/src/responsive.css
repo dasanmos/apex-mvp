@@ -1,0 +1,110 @@
+/* ===================== Responsive y modo oscuro del informe =====================
+   Se carga después de App.css (ver main.jsx), así que pisa sus reglas sin tocarlas. */
+
+/* ---------- Base: nada se sale de la pantalla ---------- */
+img, svg, video, canvas { max-width: 100%; }
+.tabla-scroll { -webkit-overflow-scrolling: touch; }
+.pron-leyenda { flex-wrap: wrap; }
+
+/* ---------- Informe de Gerencia: sigue el tema (claro/oscuro) ---------- */
+.informe {
+  --inf-fondo: #ffffff;
+  --inf-tinta: #141728;
+  --inf-suave: #4b5563;
+  --inf-tenue: #6b7280;
+  --inf-linea: #e5e7eb;
+  --inf-celda: #f4f5f8;
+  --inf-resalta: #fff1e4;
+  background: var(--inf-fondo);
+  color: var(--inf-tinta);
+  border-color: var(--inf-linea);
+}
+:root[data-theme="dark"] .informe {
+  --inf-fondo: var(--superficie);
+  --inf-tinta: var(--tinta);
+  --inf-suave: var(--suave);
+  --inf-tenue: var(--suave);
+  --inf-linea: var(--linea);
+  --inf-celda: var(--fondo);
+  --inf-resalta: var(--acento-fondo);
+}
+.informe .suave { color: var(--inf-suave); }
+.informe-nota { color: var(--inf-tenue); }
+.informe-kpis > div { background: var(--inf-celda); }
+.informe-kpis .resalta { background: var(--inf-resalta); }
+.informe-kpis span { color: var(--inf-suave); }
+.informe-kpis small { color: var(--inf-tenue); }
+.informe-tabla { background: transparent; }
+.informe-tabla th, .informe-tabla td { border-bottom-color: var(--inf-linea); }
+.informe-tabla th { color: var(--inf-suave); }
+.informe-tabla td:nth-child(3) { white-space: normal; min-width: 12rem; }
+.informe .enlace { color: var(--inf-tinta); }
+.informe-pie { color: var(--inf-tenue); border-top-color: var(--inf-linea); }
+
+/* El papel siempre sale claro, aunque la pantalla esté en modo oscuro */
+@media print {
+  .informe, :root[data-theme="dark"] .informe {
+    --fondo: #f4f5f8; --superficie: #ffffff; --tinta: #141728; --suave: #6b7280; --linea: #e5e7eb;
+    --neutro-fondo: #eceef3; --acento-fondo: #fff1e6; --alerta-fondo: #fff1e6; --alerta: #b35400;
+    --verde-fondo: #eaf6d6; --verde-texto: #4d7c0f;
+    --inf-fondo: #ffffff; --inf-tinta: #141728; --inf-suave: #4b5563; --inf-tenue: #6b7280;
+    --inf-linea: #e5e7eb; --inf-celda: #f4f5f8; --inf-resalta: #fff1e4;
+  }
+  .informe-tabla { display: table; overflow: visible; }
+}
+
+/* ---------- Portátil pequeño y tableta ---------- */
+@media (max-width: 1100px) {
+  .dos-columnas { grid-template-columns: clamp(260px, 34%, 340px) minmax(0, 1fr); }
+  .informe-kpis { grid-template-columns: repeat(3, 1fr); }
+}
+.fila.tres { grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); }
+
+@media (max-width: 900px) {
+  .dos-columnas { grid-template-columns: minmax(0, 1fr); }
+  input, select, textarea { font-size: 16px; } /* evita el zoom automático de iOS */
+  .vista { padding-bottom: 2rem; }
+  .login { width: calc(100% - 2rem); margin: 8vh auto; }
+  .avisos { bottom: max(1rem, env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 720px) {
+  h2 { font-size: 1.4rem; }
+  .ficha, .chat, .tarjeta, .informe { padding: 1rem; }
+  .fila-titulo { flex-direction: column; align-items: flex-start; }
+  .fila-campos { grid-template-columns: minmax(0, 1fr); }
+  .informe-tabla { display: block; overflow-x: auto; max-width: 100%; }
+  .informe-kpis { grid-template-columns: repeat(2, 1fr); }
+  .tabla-scroll table { font-size: 0.9rem; }
+  .barra-sup .boton kbd { display: none; }
+  .burbuja { max-width: 92%; }
+  dialog.buscador { margin-top: 6vh; }
+}
+
+@media (max-width: 600px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+  .kpi-valor { font-size: 1.5rem; }
+  .kpi.tarjeta { padding: 0.85rem; }
+  .barra-sup .boton { padding: 0.45rem 0.6rem; font-size: 0.85rem; }
+  .heroe-acciones .boton { flex: 1 1 100%; justify-content: center; }
+  .pres-botones { width: 100%; }
+  .pres-botones .boton { flex: 1; justify-content: center; }
+}
+
+@media (max-width: 400px) {
+  .kpis, .informe-kpis { grid-template-columns: minmax(0, 1fr); }
+  .anillo { width: 140px; height: 140px; }
+}
+
+/* ---------- Pantallas táctiles: botones fáciles de pulsar ---------- */
+@media (pointer: coarse) {
+  .boton, .chip-filtro, .pildoras button, .estado-seg { min-height: 40px; }
+  .icono-boton { width: 44px; height: 44px; }
+  .menu-nav button { padding-block: 0.75rem; }
+}
+
+/* ---------- Pantallas grandes ---------- */
+@media (min-width: 1700px) {
+  .vista { max-width: 1480px; }
+}
