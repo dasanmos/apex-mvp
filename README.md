@@ -32,6 +32,9 @@ datos sintéticos  une por     ficha 360°, segmentos,   fichas, alertas,   la c
 | General | **Inicio** | Arrastrar y soltar CSV, Excel o JSON; datos de ejemplo; estado de la base local e historial de cargas. |
 | General | **Panel** y **Resumen** | Indicadores, tendencias de 12 meses, TRM, segmentos y reglas en uso. |
 | Clientes | **Clientes**, **Fichas 360°**, **Alertas**, **Vencimientos** | Búsqueda, filtros, orden, favoritos, línea de compras, chat de la ficha y exportación a CSV. |
+| General | **Informe Gerencia** | Hoja única (Carta) con indicadores, clientes a contactar y vencimientos; se guarda como PDF desde «Imprimir». |
+| Clientes | **Prioridad y Contactar** | Puntaje 0–100 por cliente (retraso, valor, vencimiento, tipo) y mensaje listo para copiar, WhatsApp o correo. |
+| General | **Presentar** | Modo presentación: recorre Panel, Alertas, Mensaje, Vencimientos, Ficha e Informe solo (Esc sale). |
 | Datos | **Calidad**, **Configuración**, **Registro**, **Usuarios** | Chequeo de calidad, umbrales editables con vista previa, bitácora de la sesión y roles (solo administradores). |
 
 - **Base de datos local:** lo cargado se guarda en **IndexedDB** del navegador y se restaura al abrir la app.

@@ -3,9 +3,11 @@ import Paginacion from "./Paginacion.jsx";
 import Estrella from "./Estrella.jsx";
 import { useLista } from "../hooks/useLista.js";
 import { cop, fecha, descargarCSV, SEGMENTOS } from "../utils.js";
+import { ETIQUETA_NIVEL } from "../prioridad.js";
 
 const num = (k) => (a, b) => (a[k] ?? -1) - (b[k] ?? -1);
 const COMPARADORES = {
+  prioridad: num("prioridad"),
   nombre: (a, b) => a.nombre.localeCompare(b.nombre, "es"),
   segmento: (a, b) => a.segmento.localeCompare(b.segmento, "es"),
   ultima_compra: (a, b) => a.ultima_compra.localeCompare(b.ultima_compra),
@@ -17,6 +19,7 @@ const COMPARADORES = {
 };
 const COLUMNAS = [
   ["nombre", "Cliente", false],
+  ["prioridad", "Prioridad", true],
   ["segmento", "Segmento", false],
   ["ultima_compra", "Última compra", false],
   ["dias_sin_compra", "Días sin comprar", true],
@@ -27,7 +30,7 @@ const COLUMNAS = [
 ];
 
 // Tabla de clientes con buscador, filtros, orden por columna y paginación. Sirve para «Clientes» (todos) y «Alertas» (solo ciclo vencido).
-export default function TablaClientes({ datos, verFicha, puedeExportar = true, soloAlertas = false, favs, alternarFav }) {
+export default function TablaClientes({ datos, verFicha, contactar, puedeExportar = true, soloAlertas = false, favs, alternarFav }) {
   const [segmento, setSegmento] = useState("Todos");
   const [estado, setEstado] = useState("Todos");
   const [minRetraso, setMinRetraso] = useState(0);
@@ -48,7 +51,7 @@ export default function TablaClientes({ datos, verFicha, puedeExportar = true, s
   const L = useLista(base, {
     filtrar,
     comparadores: COMPARADORES,
-    ordenInicial: soloAlertas ? { clave: "dias_retraso", dir: -1 } : { clave: "nombre", dir: 1 },
+    ordenInicial: soloAlertas ? { clave: "prioridad", dir: -1 } : { clave: "nombre", dir: 1 },
   });
   const hayFiltros = L.q || segmento !== "Todos" || estado !== "Todos" || minRetraso > 0;
   const limpiar = () => {
@@ -68,6 +71,7 @@ export default function TablaClientes({ datos, verFicha, puedeExportar = true, s
         base_instalada: f.base_instalada ? "Sí" : "No",
         ultima_compra: f.ultima_compra,
         dias_sin_compra: f.dias_sin_compra,
+        prioridad: f.prioridad,
         ciclo_habitual_dias: f.ciclo_dias != null ? Math.round(f.ciclo_dias) : "",
         dias_de_retraso: f.dias_retraso,
         compras_12m: f.compras_12m,
@@ -142,6 +146,7 @@ export default function TablaClientes({ datos, verFicha, puedeExportar = true, s
                     </button>
                   </th>
                 ))}
+                <th aria-label="Acciones" />
               </tr>
             </thead>
             <tbody>
@@ -149,6 +154,7 @@ export default function TablaClientes({ datos, verFicha, puedeExportar = true, s
                 <tr key={f.id}>
                   <td><Estrella activo={favs?.has(f.id)} alternar={() => alternarFav?.(f.id)} nombre={f.nombre} /></td>
                   <td><button className="enlace" onClick={() => verFicha(f.id)}>{f.nombre}</button> <span className="id-suave">{f.id}</span></td>
+                  <td className="num"><span className={`prio ${f.nivel}`} title={f.motivos.join(" · ") || "Sin motivos destacados"}>{f.prioridad} · {ETIQUETA_NIVEL[f.nivel]}</span></td>
                   <td><span className={`insignia seg-${f.segmento}`}>{f.segmento}</span></td>
                   <td>{fecha(f.ultima_compra)}</td>
                   <td className="num">{f.dias_sin_compra}</td>
@@ -156,6 +162,7 @@ export default function TablaClientes({ datos, verFicha, puedeExportar = true, s
                   <td className={`num ${f.alerta ? "retraso-celda" : ""}`}>{f.alerta ? `${f.dias_retraso} días` : "—"}</td>
                   <td className="num">{f.compras_12m}</td>
                   <td className="num">{cop(f.total_cop)}</td>
+                  <td><button className="boton secundario mini" onClick={() => contactar?.(f)}>Contactar</button></td>
                 </tr>
               ))}
             </tbody>
