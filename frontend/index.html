@@ -1,15 +1,14 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script>
-      // Aplica el tema guardado (o el del sistema) antes de pintar, para que no parpadee.
+      // Aplica el tema guardado antes de pintar, para que no parpadee. Sin elección guardada, modo claro.
       (function () {
         var t = null;
         try { t = localStorage.getItem("tema-ficha360"); } catch (e) {}
-        if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
       })();
     </script>
     <title>Ficha 360° · Green Services</title>
