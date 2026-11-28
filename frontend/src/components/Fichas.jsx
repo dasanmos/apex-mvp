@@ -21,7 +21,7 @@ const ORDENES = [
   ["reciente", 1, "Compra más antigua"],
 ];
 
-export default function Fichas({ datos, seleccion, setSeleccion, chatUrl, log, favs, alternarFav }) {
+export default function Fichas({ contactar, datos, seleccion, setSeleccion, chatUrl, log, favs, alternarFav }) {
   const [segmento, setSegmento] = useState("Todos");
   const [estado, setEstado] = useState("Todos");
   const movil = useMovil();
@@ -65,7 +65,7 @@ export default function Fichas({ datos, seleccion, setSeleccion, chatUrl, log, f
 
   const detalle = ficha && (
     <>
-      <div className="fila-titulo"><h2>{ficha.nombre} <Estrella activo={favs?.has(ficha.id)} alternar={() => alternarFav?.(ficha.id)} nombre={ficha.nombre} /></h2><span className="acciones-ficha"><button className="boton secundario" onClick={exportarFicha}>Compras CSV</button><button className="boton secundario" onClick={() => window.print()}>Imprimir</button></span></div>
+      <div className="fila-titulo"><h2>{ficha.nombre} <Estrella activo={favs?.has(ficha.id)} alternar={() => alternarFav?.(ficha.id)} nombre={ficha.nombre} /></h2><span className="acciones-ficha"><button className="boton" onClick={() => contactar?.(ficha)}>Contactar</button><button className="boton secundario" onClick={exportarFicha}>Compras CSV</button><button className="boton secundario" onClick={() => window.print()}>Imprimir</button></span></div>
       <p className="marcas">
         <span className={`insignia seg-${ficha.segmento}`}>{ficha.segmento}</span>
         {ficha.base_instalada && <span className="insignia neutro">Base instalada</span>}

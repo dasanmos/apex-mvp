@@ -727,3 +727,80 @@ section.vacio.tarjeta { text-align: center; display: grid; justify-items: center
 @media print {
   .shell { display: block; }
 }
+
+/* ===================== Prioridad, contactar, informe y presentación ===================== */
+.prio { display: inline-block; min-width: 3.6rem; text-align: center; border-radius: 999px; padding: 0.12rem 0.6rem; font-weight: 700; font-size: 0.82rem; white-space: nowrap; }
+.prio.alta { background: var(--rosa); color: #fff; }
+.prio.media { background: var(--naranja); color: var(--marino); }
+.prio.baja { background: var(--verde-fondo); color: var(--verde-texto); }
+.boton.mini { padding: 0.2rem 0.65rem; font-size: 0.8rem; white-space: nowrap; }
+
+dialog.contactar { border: 0; border-radius: var(--radio-tarjeta); padding: 0; width: min(580px, calc(100vw - 2rem)); background: var(--superficie); color: var(--tinta); box-shadow: var(--sombra-alta); }
+dialog.contactar::backdrop { background: rgba(20, 23, 40, 0.55); backdrop-filter: blur(3px); }
+dialog.contactar[open] { animation: entra-buscador 0.22s var(--ease); }
+dialog.contactar.sin-fondo[open] { position: fixed; inset: 8vh 1.5rem auto auto; margin: 0; z-index: 60; }
+.contactar-cuerpo { padding: 1.2rem 1.3rem 1.1rem; display: grid; gap: 0.7rem; }
+.contactar-cuerpo header { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+.contactar-cuerpo h2 { margin: 0; font-size: 1.25rem; }
+.contactar-cuerpo .miga { margin: 0; }
+.contactar-cuerpo textarea { width: 100%; box-sizing: border-box; font: inherit; line-height: 1.45; padding: 0.7rem 0.8rem; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--fondo); color: inherit; resize: vertical; }
+.acciones-contactar { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.acciones-contactar a.boton { text-decoration: none; }
+
+.presentacion { position: fixed; left: 50%; bottom: 1.1rem; transform: translateX(-50%); z-index: 80; width: min(920px, calc(100vw - 2rem)); background: var(--marino); color: #fff; border-radius: 18px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); overflow: hidden; animation: sube-pres 0.4s var(--ease); }
+@keyframes sube-pres { from { opacity: 0; transform: translate(-50%, 20px); } }
+.pres-progreso { height: 4px; background: rgba(255, 255, 255, 0.15); }
+.pres-progreso span { display: block; height: 100%; background: linear-gradient(90deg, var(--naranja), var(--rosa)); transition: width 0.1s linear; }
+.pres-cuerpo { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; flex-wrap: wrap; }
+.pres-paso { margin: 0; font-weight: 700; color: var(--naranja); font-variant-numeric: tabular-nums; }
+.pres-texto { flex: 1 1 18rem; display: grid; gap: 0.1rem; }
+.pres-texto b { font-size: 1.05rem; }
+.pres-texto span { color: #d1d5db; font-size: 0.92rem; }
+.pres-botones { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.pres-botones .boton.secundario { background: rgba(255, 255, 255, 0.1); color: #fff; border-color: rgba(255, 255, 255, 0.25); }
+
+/* Informe de una hoja */
+.informe { background: #fff; color: #141728; border: 1px solid var(--linea); border-radius: var(--radio-tarjeta); padding: 1.3rem 1.5rem; max-width: 900px; box-shadow: var(--sombra); }
+.informe .suave { color: #4b5563; }
+.informe-cab { display: flex; justify-content: space-between; gap: 1rem; align-items: start; border-bottom: 3px solid var(--naranja); padding-bottom: 0.6rem; margin-bottom: 0.8rem; }
+.informe-cab h3 { margin: 0.1rem 0; font-size: 1.35rem; }
+.informe-cab p { margin: 0; }
+.informe-marca { font-weight: 700; font-size: 0.85rem; }
+.informe-marca b { color: var(--naranja); }
+.informe-nota { font-size: 0.72rem; color: #6b7280; max-width: 16rem; text-align: right; }
+.informe-kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; }
+.informe-kpis > div { background: #f4f5f8; border-radius: 10px; padding: 0.5rem 0.6rem; display: grid; gap: 0.05rem; }
+.informe-kpis .resalta { background: #fff1e4; box-shadow: inset 3px 0 0 var(--naranja); }
+.informe-kpis span { font-size: 0.7rem; color: #4b5563; }
+.informe-kpis b { font-size: 1.25rem; }
+.informe-kpis small { font-size: 0.68rem; color: #6b7280; }
+.informe-seg { margin: 0.8rem 0 0.2rem; }
+.informe-seg p { margin: 0 0 0.25rem; font-size: 0.8rem; font-weight: 700; }
+.barra-seg { display: flex; height: 10px; border-radius: 999px; overflow: hidden; gap: 2px; }
+.barra-seg span.seg-Frecuente { background: var(--verde); }
+.barra-seg span.seg-Ocasional { background: var(--rosa); }
+.barra-seg span.seg-Frío { background: var(--frio); }
+.informe-seg ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0.35rem 0 0; padding: 0; font-size: 0.8rem; }
+.punto.base { background: var(--naranja); }
+.informe h4 { margin: 0.9rem 0 0.3rem; font-size: 0.95rem; }
+.informe-tabla { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.informe-tabla th, .informe-tabla td { text-align: left; padding: 0.3rem 0.4rem; border-bottom: 1px solid #e5e7eb; }
+.informe-tabla th { font-size: 0.72rem; color: #4b5563; text-transform: uppercase; letter-spacing: 0.03em; }
+.informe-tabla .num { text-align: right; }
+.informe .enlace { color: #141728; font-weight: 600; }
+.informe-pie { margin-top: 0.8rem; font-size: 0.7rem; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 0.4rem; }
+@media (max-width: 720px) { .informe-kpis { grid-template-columns: repeat(2, 1fr); } .informe-cab { flex-direction: column; } .informe-nota { text-align: left; } .presentacion { bottom: 0.6rem; } }
+
+@page { size: Letter; margin: 9mm; }
+@media print {
+  body { background: #fff !important; }
+  .menu, .barra-sup, .avisos, .presentacion, dialog.contactar, .sin-imprimir, .detectadas { display: none !important; }
+  .shell, .contenido, .vista { display: block !important; padding: 0 !important; margin: 0 !important; }
+  .informe { border: 0; box-shadow: none; padding: 0; max-width: none; font-size: 9.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .informe * { animation: none !important; }
+  .informe h4 { margin: 8pt 0 3pt; }
+  .informe-kpis b { font-size: 14pt; }
+  .informe-tabla td, .informe-tabla th { padding: 2.5pt 4pt; }
+  .informe-tabla tr, .informe-kpis > div { break-inside: avoid; }
+}
+@media (prefers-reduced-motion: reduce) { .presentacion, dialog.contactar[open] { animation: none; } .pres-progreso span { transition: none; } }

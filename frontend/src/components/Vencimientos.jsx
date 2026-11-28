@@ -23,7 +23,7 @@ const COMPARADORES = {
 const COLS = [["nombre", "Cliente"], ["producto", "Servicio o licencia"], ["unidades", "Unidades"], ["fecha_fin", "Fecha de fin"], ["dias", "Estado"]];
 const tono = (d) => (d < 0 ? "rosa" : d <= 15 ? "naranja" : d <= 45 ? "amarillo" : "verde");
 
-export default function Vencimientos({ datos, verFicha, puedeExportar = true }) {
+export default function Vencimientos({ datos, verFicha, contactar, puedeExportar = true }) {
   const [rango, setRango] = useState("30");
   const [producto, setProducto] = useState("Todos");
   const items = datos.panel?.vencimientos ?? [];
@@ -80,6 +80,7 @@ export default function Vencimientos({ datos, verFicha, puedeExportar = true }) 
                     <button className="th-boton" onClick={() => L.ordenarPor(k)}>{t}<span aria-hidden="true">{L.orden.clave === k ? (L.orden.dir === 1 ? " ▲" : " ▼") : ""}</span></button>
                   </th>
                 ))}
+                <th aria-label="Acciones" />
               </tr>
             </thead>
             <tbody>
@@ -90,6 +91,7 @@ export default function Vencimientos({ datos, verFicha, puedeExportar = true }) 
                   <td className="num">{v.unidades}</td>
                   <td>{fecha(v.fecha_fin)}</td>
                   <td><span className={`chip ${tono(v.dias)}`}>{etiqueta(v.dias)}</span></td>
+                  <td><button className="boton secundario mini" onClick={() => { const c = datos.clientes.find((x) => x.id === v.cliente_id); if (c) contactar?.(c, v); }}>Contactar</button></td>
                 </tr>
               ))}
             </tbody>

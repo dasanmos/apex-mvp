@@ -14,6 +14,10 @@ import TablaClientes from "./components/TablaClientes.jsx";
 import Vencimientos from "./components/Vencimientos.jsx";
 import Buscador from "./components/Buscador.jsx";
 import { useFavoritos } from "./hooks/useFavoritos.js";
+import Contactar from "./components/Contactar.jsx";
+import Gerencia from "./components/Gerencia.jsx";
+import Presentacion from "./components/Presentacion.jsx";
+import { enriquecer } from "./prioridad.js";
 import Usuarios from "./components/Usuarios.jsx";
 import Menu from "./components/Menu.jsx";
 import Inicio from "./components/Inicio.jsx";
@@ -26,7 +30,7 @@ import { generarEjemplo } from "./datosEjemplo.js";
 
 // Vistas: [clave, texto, ícono, ¿necesita datos?]. La URL (#/clave) recuerda la vista al recargar.
 const GRUPOS = [
-  ["General", [["inicio", "Inicio", "inicio", false], ["panel", "Panel", "panel", true], ["resumen", "Resumen", "resumen", true]]],
+  ["General", [["inicio", "Inicio", "inicio", false], ["panel", "Panel", "panel", true], ["resumen", "Resumen", "resumen", true], ["gerencia", "Informe Gerencia", "informe", true]]],
   ["Clientes", [["clientes", "Clientes", "clientes", true], ["fichas", "Fichas 360°", "ficha", true], ["alertas", "Alertas", "alertas", true], ["vencimientos", "Vencimientos", "vencimientos", true]]],
   ["Datos", [["calidad", "Calidad de datos", "calidad", true], ["configuracion", "Configuración", "configuracion", false], ["registro", "Registro", "registro", false]]],
 ];
@@ -42,7 +46,8 @@ export default function App() {
   const { rol, perfil, cerrarSesion, conLogin } = useSesion();
   const [tema, alternarTema] = useTema();
   const movil = useMovil();
-  const [datos, setDatos] = useState(null);
+  const [datosBase, setDatos] = useState(null);
+  const datos = useMemo(() => (datosBase ? enriquecer(datosBase) : null), [datosBase]);
   const [tablas, setTablas] = useState(null); // filas originales: permiten recalcular con otros parámetros
   const [fuente, setFuente] = useState(null); // metadatos de la última carga guardada
   const [parametros, setParametros] = useState(PARAMS_POR_DEFECTO);
@@ -66,6 +71,8 @@ export default function App() {
     }
   });
   const [avisos, setAvisos] = useState([]);
+  const [destino, setDestino] = useState(null); // cliente al que se le está preparando un mensaje
+  const [pres, setPres] = useState(null); // modo presentación: número de paso o null
   const entrada = useRef(null);
 
   const puedeCargar = puede(rol, "cargarArchivos");
@@ -251,6 +258,46 @@ export default function App() {
     refrescarMeta();
   };
 
+  const contactar = useCallback((cliente, venc = null) => setDestino({ cliente, venc }), []);
+
+  // ---------- Modo presentación ----------
+  const pasosPres = useMemo(() => {
+    const top = datos ? [...datos.clientes].sort((a, b) => b.prioridad - a.prioridad)[0] : null;
+    return [
+      { vista: "panel", ms: 9000, titulo: "Panel", texto: "Todo el negocio en un vistazo: compras, ventas, TRM, recurrencias y tipos de cliente." },
+      { vista: "alertas", ms: 9000, titulo: "Alertas por prioridad", texto: "Cada cliente tiene un puntaje de 0 a 100: arriba está a quién contactar primero." },
+      { vista: "alertas", ms: 9000, titulo: "Mensaje listo", texto: "Con un clic sale el mensaje para el cliente, listo para copiar o enviar por WhatsApp o correo.", contactar: top },
+      { vista: "vencimientos", ms: 8000, titulo: "Vencimientos", texto: "Servicios y licencias por vencer, para hablarle al cliente antes de que se le venzan." },
+      { vista: "fichas", ms: 8000, titulo: "Ficha 360°", texto: "Lo que compró, cuándo y cuánto: el historial completo de cada cliente en un solo lugar.", ficha: top?.id },
+      { vista: "gerencia", ms: 8000, titulo: "Informe para Gerencia", texto: "Un resumen de una hoja con los indicadores y los clientes a contactar, listo para imprimir." },
+    ];
+  }, [datos]);
+  const salirPres = useCallback(() => {
+    setPres(null);
+    setDestino(null);
+  }, []);
+  const irPaso = useCallback(
+    (n) => {
+      const p = pasosPres[n];
+      if (!p) return;
+      setPres(n);
+      if (p.ficha) setSeleccion(p.ficha);
+      ir(p.vista);
+      setDestino(p.contactar ? { cliente: p.contactar, venc: null } : null);
+    },
+    [pasosPres, ir]
+  );
+  const presentar = async () => {
+    if (!datos) {
+      if (!puedeCargar) return avisar("aviso", "Pide a un analista que cargue datos para presentar");
+      await cargarEjemplo();
+      // aplicarCarga lleva al Panel; el paso 0 empieza ahí
+      setTimeout(() => setPres(0), 400);
+      return;
+    }
+    irPaso(0);
+  };
+
   const verFicha = (id) => {
     setSeleccion(id);
     ir("fichas");
@@ -303,6 +350,11 @@ export default function App() {
               <span className="estado-datos" title={fuente ? "Guardado en la base local de este navegador" : undefined}>
                 <i className="led" /> Corte {fecha(datos.generado)}
               </span>
+            )}
+            {(datos || puedeCargar) && pres === null && (
+              <button className="boton secundario" onClick={presentar} disabled={cargando} title="Recorre la app solo, para la demo">
+                <Icono nombre="presentar" tam={16} /> <span className="ocultar-movil">Presentar</span>
+              </button>
             )}
             {datos && (
               <button className="boton secundario" onClick={() => setBuscando(true)} title="Atajo: Ctrl+K o /">
@@ -365,11 +417,12 @@ export default function App() {
             <Inicio datos={datos} fuente={fuente} historial={historial} espacio={espacio} puedeCargar={puedeCargar} cargando={cargando} cargarArchivos={cargarArchivos} cargarEjemplo={cargarEjemplo} borrar={borrarDatos} ir={ir} />
           )}
           {datos && vista === "panel" && <Panel datos={datos} irAAlertas={() => ir("alertas")} verFicha={verFicha} />}
+          {datos && vista === "gerencia" && <Gerencia datos={datos} verFicha={verFicha} contactar={contactar} />}
           {datos && vista === "resumen" && <Resumen datos={datos} irAAlertas={() => ir("alertas")} />}
-          {datos && vista === "fichas" && <Fichas datos={datos} seleccion={seleccion} setSeleccion={setSeleccion} chatUrl={config.chatUrl} log={log} favs={favs} alternarFav={alternarFav} />}
-          {datos && vista === "clientes" && <TablaClientes datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} favs={favs} alternarFav={alternarFav} />}
-          {datos && vista === "alertas" && <Alertas datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} favs={favs} alternarFav={alternarFav} />}
-          {datos && vista === "vencimientos" && <Vencimientos datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} />}
+          {datos && vista === "fichas" && <Fichas contactar={contactar} datos={datos} seleccion={seleccion} setSeleccion={setSeleccion} chatUrl={config.chatUrl} log={log} favs={favs} alternarFav={alternarFav} />}
+          {datos && vista === "clientes" && <TablaClientes contactar={contactar} datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} favs={favs} alternarFav={alternarFav} />}
+          {datos && vista === "alertas" && <Alertas contactar={contactar} datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} favs={favs} alternarFav={alternarFav} />}
+          {datos && vista === "vencimientos" && <Vencimientos contactar={contactar} datos={datos} verFicha={verFicha} puedeExportar={puede(rol, "exportar")} />}
           {datos && vista === "calidad" && <Calidad calidad={datos.calidad} />}
           {vista === "configuracion" && <Configuracion parametros={parametros} tablas={tablas} aplicar={aplicarParametros} puedeEditar={puedeCargar} />}
           {vista === "registro" && <Registro logs={logs} limpiar={() => setLogs([])} />}
@@ -384,6 +437,8 @@ export default function App() {
           </p>
         ))}
       </div>
+      <Contactar destino={destino} cerrar={() => setDestino(null)} sinFondo={pres !== null} avisar={avisar} />
+      {pres !== null && datos && <Presentacion pasos={pasosPres} paso={pres} setPaso={irPaso} salir={salirPres} />}
       {datos && <Buscador abierto={buscando} cerrar={() => setBuscando(false)} clientes={datos.clientes} elegir={verFicha} />}
     </div>
   );

@@ -11,6 +11,8 @@ const TRAZOS = {
   registro: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
   configuracion: "M4 7h10M18 7h2M4 17h4M12 17h8M14 4v6M8 14v6",
   usuarios: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0M19 8v4M17 10h4",
+  informe: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7M9 9h2",
+  presentar: "M7 4v16l13-8z",
   menu: "M4 6h16M4 12h16M4 18h16",
   cerrar: "M6 6l12 12M18 6 6 18",
   plegar: "M15 6l-6 6 6 6",
