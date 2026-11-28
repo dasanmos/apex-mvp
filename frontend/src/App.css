@@ -852,3 +852,6 @@ dialog.contactar.sin-fondo[open] { position: fixed; inset: 8vh 1.5rem auto auto;
 .pres-puntos button.on { background: var(--naranja); transform: scale(1.45); }
 .pres-puntos button:hover { transform: scale(1.4); }
 .pres-decir { color: #fff; font-style: italic; font-size: 0.95rem; border-left: 3px solid var(--naranja); padding-left: 0.6rem; margin-top: 0.25rem; }
+
+.pres-negro { position: fixed; inset: 0; background: #000; z-index: 200; cursor: none; }
+.pres-ayuda { margin: 0; padding: 0.3rem 1rem 0.5rem; font-size: 0.74rem; color: #9ca3af; }
