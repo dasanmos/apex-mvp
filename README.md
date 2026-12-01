@@ -17,6 +17,9 @@ datos sintéticos  une por     ficha 360°, segmentos,   fichas, alertas,   la c
                   cliente     alertas y calidad        chat y CSV         AWS, nunca en React
 ```
 
+### Link de la aplicacion
+<https://ficha360-apex.netlify.app/#/inicio>
+
 | Carpeta | Contenido |
 | --- | --- |
 | `scripts/generar_fichas.py` | Genera datos, base SQLite y JSON. Es la fuente de verdad. |
@@ -116,3 +119,13 @@ cd frontend && npm test   # 16 pruebas: lectura de datos, ciclos y alertas, prio
 ```
 
 GitHub Actions (`.github/workflows/ci.yml`) corre las pruebas y la compilación en cada push y pull request.
+
+## Autores
+
+* **David Santiago Mosquera Mosquera** - *Frontend Developer* - [serena](https://serena.infinityfreeapp.com/public/)
+* **Lina María Montaño Ramírez** - *Backend Developer IA* - [calypsobronte](https://www.linkedin.com/in/calypsobronte/)
+* **Jhonatan Lezcano Sanchez** - *Backend Developer* - [jhonatan-ls](https://www.linkedin.com/in/jhonatan-ls/)
+* **Laura Yesenia Monsalve Monsalve** - *UX Designer*
+* **Karen Lorena Galindo Gasca** - *QA Tests*
+* **Alejandra Maria Pacheco Restrepo** - *QA Tests*
+
